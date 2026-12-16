@@ -1,0 +1,58 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/reports/:report?format=csv&from=1979-09-02&to=1979-09-02&clientId=7888&userId=7888&recordId=7888&page=7888&size=7888&q=string&sort=string&direction=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: format
+    value: csv
+    disabled: false
+  - key: from
+    value: "1979-09-02"
+    disabled: false
+    description: Inclusive ISO date
+  - key: to
+    value: "1979-09-02"
+    disabled: false
+    description: Inclusive ISO date
+  - key: clientId
+    value: "7888"
+    disabled: false
+    description: Optional client
+  - key: userId
+    value: "7888"
+    disabled: false
+    description: Optional user
+  - key: recordId
+    value: "7888"
+    disabled: false
+    description: Optional contract or interaction detail ID
+  - key: page
+    value: "7888"
+    disabled: false
+    description: Zero-based page
+  - key: size
+    value: "7888"
+    disabled: false
+    description: 1 to 100 rows
+  - key: q
+    value: string
+    disabled: false
+    description: Search report rows
+  - key: sort
+    value: string
+    disabled: false
+    description: Column name
+  - key: direction
+    value: string
+    disabled: false
+    description: asc or desc
+pathVariables:
+  - key: report
+    value: service_analysis
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/getapireportsreport.resources/examples
+order: 2000

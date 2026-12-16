@@ -1,0 +1,11 @@
+$kind: collection
+description: One stateless Spring Boot backend. All domain modules use /api/records. Signed bearer tokens; no HTTP sessions. Dynamic Angular report pages replace the 23 legacy Jasper reports. Report filters are bound parameters; dates inclusive, CSV uses the same filters as the page.
+variables:
+  baseUrl: http://localhost:8080
+  bearerToken: ""
+auth:
+  - id: bdd62d91-fee8-470a-aa6e-6dce871ba0b8
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{bearerToken}}"

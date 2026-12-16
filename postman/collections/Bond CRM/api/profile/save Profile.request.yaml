@@ -1,0 +1,25 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/profile"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "version": 1278,
+      "name": "string",
+      "surname": "string",
+      "email": "string",
+      "phone": "string",
+      "mobile": "string",
+      "address": "string",
+      "language": "string",
+      "theme": "string",
+      "currency": "string",
+      "dateformat": "string"
+    }
+settings: {}
+examples: ./.resources/save Profile.resources/examples
+order: 2000

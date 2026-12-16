@@ -1,0 +1,86 @@
+$kind: http-example
+name: Dynamic report with title, columns, rows, summary metrics, chart and pagination; format=csv exports matching rows
+request:
+  url: "{{baseUrl}}/api/reports/:report?format=csv&from=1979-09-02&to=1979-09-02&clientId=7888&userId=7888&recordId=7888&page=7888&size=7888&q=string&sort=string&direction=string"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/json
+  queryParams:
+    format: csv
+    from: 1979-09-02
+    to: 1979-09-02
+    clientId: "7888"
+    userId: "7888"
+    recordId: "7888"
+    page: "7888"
+    size: "7888"
+    q: string
+    sort: string
+    direction: string
+  pathVariables:
+    - key: report
+      value: service_analysis
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "string",
+        "title": "string",
+        "columns": [
+          {
+            "key": "string",
+            "label": "string",
+            "numeric": false
+          },
+          {
+            "key": "string",
+            "label": "string",
+            "numeric": true
+          }
+        ],
+        "rows": [
+          {
+            "key_0": 5898,
+            "key_1": false,
+            "key_2": 780
+          },
+          {
+            "key_0": 7561
+          }
+        ],
+        "summary": {
+          "key_0": 1363.138121087104,
+          "key_1": 5276.878643780947,
+          "key_2": 3043.735062237829,
+          "key_3": 9243.283045943826
+        },
+        "chart": [
+          {
+            "label": "string",
+            "value": 9809.573972597718
+          },
+          {
+            "label": "string",
+            "value": 1839.1958507709205
+          }
+        ],
+        "total": 4312,
+        "page": 7558,
+        "size": 9572,
+        "description": "string"
+      }
+order: 1000

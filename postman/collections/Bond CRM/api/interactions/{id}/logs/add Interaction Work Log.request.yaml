@@ -1,0 +1,23 @@
+$kind: http-request
+description: Add an audited work note to the selected interaction. Interaction, contact and user IDs are server-controlled.
+url: "{{baseUrl}}/api/interactions/:id/logs"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "7888"
+    disabled: false
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    {
+      "note": "string",
+      "hours": 12.375412752851844,
+      "typeId": 4169,
+      "status": 1
+    }
+settings: {}
+examples: ./.resources/add Interaction Work Log.resources/examples
+order: 2000

@@ -1,0 +1,7 @@
+$kind: http-request
+description: Active staff names and role names only. Available to authenticated staff; no credentials, personal addresses, birth dates, or workload counts.
+url: "{{baseUrl}}/api/staff"
+method: GET
+settings: {}
+examples: ./.resources/staff Directory.resources/examples
+order: 13000

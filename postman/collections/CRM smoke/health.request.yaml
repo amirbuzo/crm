@@ -1,0 +1,13 @@
+$kind: http-request
+name: Angular gateway serves the application
+order: 1000
+method: GET
+url: http://localhost:8080/
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('Angular application is served', () => {
+        pm.response.to.have.status(200);
+        pm.expect(pm.response.text()).to.include('<crm-app>');
+      });

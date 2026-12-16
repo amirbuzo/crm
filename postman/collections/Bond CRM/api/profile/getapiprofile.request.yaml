@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/profile"
+method: GET
+settings: {}
+examples: ./.resources/getapiprofile.resources/examples
+order: 1000

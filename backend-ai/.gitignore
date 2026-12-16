@@ -1,0 +1,6 @@
+.env*
+!.env.example
+/models/
+/target/
+/verification/
+*.safetensors

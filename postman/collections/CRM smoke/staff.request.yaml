@@ -1,0 +1,10 @@
+$kind: http-request
+name: Staff directory requires authentication
+order: 4000
+method: GET
+url: http://localhost:8080/api/staff
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('Staff directory is protected', () => pm.response.to.have.status(401));

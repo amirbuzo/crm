@@ -1,0 +1,3 @@
+$kind: collection
+name: CRM smoke
+description: Local live-service checks. Full authenticated lifecycle verification is in tools/verify_stack.py.

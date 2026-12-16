@@ -1,0 +1,17 @@
+$kind: http-request
+description: Enriched paginated interaction queue with permitted log counts/hours, filters, options and canCreate capability; all context follows module and record grants.
+url: "{{baseUrl}}/api/interactions?page=7888&size=7888&q=string&status=7888&priority=7888&clientId=7888&ownerId=7888&from=string&to=string"
+method: GET
+queryParams:
+  page: "7888"
+  size: "7888"
+  q: string
+  status: "7888"
+  priority: "7888"
+  clientId: "7888"
+  ownerId: "7888"
+  from: string
+  to: string
+settings: {}
+examples: ./.resources/interaction Workspace.resources/examples
+order: 1000

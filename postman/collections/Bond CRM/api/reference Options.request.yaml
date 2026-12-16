@@ -1,0 +1,17 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/lookups/:resource?source=string"
+method: GET
+queryParams:
+  - key: source
+    value: string
+    disabled: false
+    description: "(Required) "
+pathVariables:
+  - key: resource
+    value: string
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/reference Options.resources/examples
+order: 12000

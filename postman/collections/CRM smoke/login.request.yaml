@@ -1,0 +1,16 @@
+$kind: http-request
+name: Invalid password denied
+order: 3000
+method: POST
+url: http://localhost:8080/api/auth/login
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: '{"username":"admin","password":"invalid-password"}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('Invalid password denied', () => pm.response.to.have.status(401));

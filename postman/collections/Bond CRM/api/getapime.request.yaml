@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/me"
+method: GET
+settings: {}
+examples: ./.resources/getapime.resources/examples
+order: 1000

@@ -1,0 +1,70 @@
+<header class="assistant-header">
+  <div><h1>CRM assistant</h1><p>Ask about client activity, open requests, and contracts.</p></div>
+  <button type="button" (click)="newConversation()" [disabled]="sending || (!conversationId && !question && !error && !clientId)">
+    <crm-icon name="plus" [size]="16"/> New conversation
+  </button>
+</header>
+<div class="assistant-layout">
+  <section class="chat-card" aria-label="Conversation">
+    <div class="chat-header">
+      <span class="icon-tile"><crm-icon name="spark"/></span>
+      <h2>Conversation</h2>
+      <span class="availability" role="status" [class.online]="availability==='ready'">
+        {{availability==='ready' ? 'Ready' : availability==='checking' ? 'Checking service…' : 'Unavailable'}}
+      </span>
+    </div>
+    @if (availability==='unavailable') {
+      <div class="service-message" role="status">
+        <div><strong>The assistant is unavailable</strong><p>You can draft a question while the service is getting ready.</p></div>
+        <button type="button" (click)="checkStatus()"><crm-icon name="refresh" [size]="15"/> Check again</button>
+      </div>
+    }
+    <div class="transcript" aria-live="polite" aria-relevant="additions">
+      @for (turn of exchanges; track $index) {
+        <article class="exchange">
+          <div class="question"><strong>You</strong><p>{{turn.question}}</p></div>
+          <div class="answer"><strong><crm-icon name="spark" [size]="15"/> CRM assistant</strong><p>{{turn.answer}}</p></div>
+          @if (turn.sources.length || turn.facts.length) {
+            <details class="evidence"><summary>Supporting records ({{turn.sources.length}})</summary>
+              @for (fact of turn.facts; track $index) { <p>{{fact}}</p> }
+              <ul>@for (source of turn.sources; track $index) {
+                <li>@if (source.target; as target) {
+                  <button type="button" (click)="openRecord.emit(target)">{{source.label}} <crm-icon name="arrow" [size]="13"/></button>
+                } @else { {{source.label}} }
+                @if (source.date) { <time [attr.datetime]="source.date">{{source.date | date:'mediumDate'}}</time> }</li>
+              }</ul>
+            </details>
+          }
+        </article>
+      } @empty {
+        <div class="starter"><h3>Start with a question</h3>
+          <div class="prompts">@for (prompt of prompts; track prompt.title) {
+            <button type="button" [disabled]="sending" (click)="usePrompt(prompt.text)">
+              <crm-icon [name]="prompt.icon" [size]="17"/>{{prompt.title}}<crm-icon name="arrow" [size]="13"/>
+            </button>
+          }</div>
+        </div>
+      }
+    </div>
+    <form class="composer" (ngSubmit)="send()">
+      <label for="assistant-question">Your question</label>
+      <textarea #editor id="assistant-question" name="question" [(ngModel)]="question" maxlength="1000" rows="3" required
+        [readOnly]="sending" placeholder="Ask a question about your CRM records…"></textarea>
+      @if (error) { <p role="alert" class="chat-error">{{error}}</p> }
+      <div class="send-row"><span aria-live="polite">{{sending ? 'Reading authorized CRM records…' : question.length + ' / 1,000'}}</span>
+        <button type="submit" class="primary" [disabled]="sending || needsRestart || availability!=='ready' || !question.trim()">
+          {{sending ? 'Working…' : 'Send question'}} <crm-icon name="arrow" [size]="16"/>
+        </button>
+      </div>
+    </form>
+  </section>
+  <section class="scope-card" aria-labelledby="scope-heading">
+    <div class="scope-title"><crm-icon name="filter" [size]="18"/><h2 id="scope-heading">Client scope</h2></div>
+    <label for="assistant-client">Client ID <span>(optional)</span></label>
+    <input id="assistant-client" name="clientScope" type="number" step="1" min="1" list="assistant-clients" placeholder="All accessible clients"
+      [(ngModel)]="clientId" [disabled]="sending || !!conversationId">
+    <datalist id="assistant-clients">@for (client of clients; track client.id) { <option [value]="client.id">{{client.clientname}}</option> }</datalist>
+    <p>{{conversationId ? 'Start a new conversation to change the client.' : 'Choose a client for a focused answer, or leave this field empty to search across your clients.'}}</p>
+    <div class="access-note"><crm-icon name="shield" [size]="17"/> Uses your current CRM permissions.</div>
+  </section>
+</div>

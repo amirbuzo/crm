@@ -1,0 +1,13 @@
+$kind: http-request
+description: Role-aware dashboard. Every aggregate, list and action honors module read permission and record allowlists. Snapshot KPIs use currently active records; trend/comparison metrics use days and the preceding equal-length window. Financial amounts are grouped by currency. No client/contract metrics or activity are returned to marketing-only users. Optional client and owner filters propagate through related scoped records. Unsupported filters for a role are rejected. Filter option labels are permission-aware. The request_queue panel contains up to six recent open requests, newest createddate and ID first. No request time series is returned.
+url: "{{baseUrl}}/api/dashboard?days=90&clientId=7888&ownerId=7888"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  days: "90"
+  clientId: "7888"
+  ownerId: "7888"
+settings: {}
+examples: ./.resources/workspace Dashboard.resources/examples
+order: 3000

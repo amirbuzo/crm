@@ -1,0 +1,48 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/records/:resource?page=7888&size=7888&q=string&active=true"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/json
+  queryParams:
+    page: "7888"
+    size: "7888"
+    q: string
+    active: "true"
+  pathVariables:
+    - key: resource
+      value: string
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "key_0": 7979,
+            "key_1": 6447,
+            "key_2": 5707.758967764676
+          },
+          {
+            "key_0": true,
+            "key_1": false
+          }
+        ],
+        "total": 9329,
+        "page": 7374,
+        "size": 4856
+      }
+order: 1000

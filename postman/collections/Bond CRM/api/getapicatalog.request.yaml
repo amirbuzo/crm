@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/catalog"
+method: GET
+settings: {}
+examples: ./.resources/getapicatalog.resources/examples
+order: 2000

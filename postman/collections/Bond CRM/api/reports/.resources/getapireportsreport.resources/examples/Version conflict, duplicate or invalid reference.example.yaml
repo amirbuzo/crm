@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/reports/:report?format=csv&from=1979-09-02&to=1979-09-02&clientId=7888&userId=7888&recordId=7888&page=7888&size=7888&q=string&sort=string&direction=string"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  queryParams:
+    format: csv
+    from: 1979-09-02
+    to: 1979-09-02
+    clientId: "7888"
+    userId: "7888"
+    recordId: "7888"
+    page: "7888"
+    size: "7888"
+    q: string
+    sort: string
+    direction: string
+  pathVariables:
+    - key: report
+      value: service_analysis
+      disabled: false
+      description: "(Required) "
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: text/plain
+  body:
+    type: text
+    content: ""
+order: 6000

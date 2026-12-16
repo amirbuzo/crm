@@ -1,0 +1,209 @@
+[
+  {
+    "id": "client_analysis",
+    "title": "Client growth",
+    "group": "Clients",
+    "description": "New client relationships over time.",
+    "sql": "select to_char(clientsincedate,'YYYY-MM') as month,count(*) as total from clients where clientsincedate>=:fromDate and clientsincedate<:toDate group by month",
+    "chart": "total",
+    "legacyAsset": "client_analysis.jasper"
+  },
+  {
+    "id": "client_contract",
+    "title": "Contract coverage",
+    "group": "Clients",
+    "description": "Clients with an active contract compared with clients without one.",
+    "sql": "select case when exists(select 1 from contracts ct where ct.clientid=c.id and ct.status=0) then 'With active contract' else 'Without active contract' end as coverage,count(*) as total from clients c group by coverage",
+    "chart": "total",
+    "legacyAsset": "client_contract.jasper"
+  },
+  {
+    "id": "client_interaction",
+    "title": "Client service activity",
+    "group": "Clients",
+    "description": "Time and converted service cost per client.",
+    "sql": "select c.id,c.clientname as client,count(i.id) as interactions,coalesce(sum(i.period),0) as hours,coalesce(sum(i.price*i.exchangerate),0) as converted_price,coalesce(sum(i.othercost*i.exchangerate),0) as converted_other_cost from clients c left join contactclients cc on cc.clientid=c.id left join interactionservices i on i.clientcontactid=cc.id group by c.id,c.clientname",
+    "chart": "interactions",
+    "legacyAsset": "client_interaction.jasper"
+  },
+  {
+    "id": "client_priority",
+    "title": "Client priorities",
+    "group": "Clients",
+    "description": "Client portfolio grouped by assigned priority.",
+    "sql": "select p.priorityname as priority,count(c.id) as total from priorities p left join clients c on c.priority=p.id where p.isactive=true group by p.id,p.priorityname",
+    "chart": "total",
+    "legacyAsset": "client_priority.jasper"
+  },
+  {
+    "id": "client_relation",
+    "title": "Relationship overview",
+    "group": "Clients",
+    "description": "A single view of service, contracts, requests and follow-up effort.",
+    "sql": "select c.id,c.clientname as client,c.phone,c.email,(select count(*) from interactionservices i join contactclients cc on cc.id=i.clientcontactid where cc.clientid=c.id) as interactions,(select count(*) from interactionlogs l join interactionservices i on i.id=l.interactionid join contactclients cc on cc.id=i.clientcontactid where cc.clientid=c.id) as notes,(select count(*) from contracts ct where ct.clientid=c.id) as contracts,(select count(*) from requests r join contactclients cc on cc.id=r.clientcontactid where cc.clientid=c.id) as requests,(select coalesce(sum(i.period),0) from interactionservices i join contactclients cc on cc.id=i.clientcontactid where cc.clientid=c.id) as hours from clients c",
+    "chart": "interactions",
+    "legacyAsset": "client_relation.jasper"
+  },
+  {
+    "id": "client_status",
+    "title": "Client legal status",
+    "group": "Clients",
+    "description": "Distribution of clients by legal status, matching the original report.",
+    "sql": "select legalstatus as legal_status,count(*) as total from clients group by legalstatus",
+    "chart": "total",
+    "legacyAsset": "client_status.jasper"
+  },
+  {
+    "id": "client_type",
+    "title": "Business sectors",
+    "group": "Clients",
+    "description": "Client distribution across business types.",
+    "sql": "select b.bussinesstype as business_type,count(c.id) as total from bussinesstypes b left join clients c on c.bussinesstype=b.id where b.isactive=true group by b.id,b.bussinesstype",
+    "chart": "total",
+    "legacyAsset": "client_type.jasper"
+  },
+  {
+    "id": "contract",
+    "title": "Contract details",
+    "group": "Contracts",
+    "description": "Contract particulars and signatories; optionally select a contract ID.",
+    "sql": "select ct.id,c.id as client_id,c.clientname as client,t.description as type,ct.contractdate as signed,ct.datestarted as started,ct.datefinished as expires,ct.status,ct.contractvalue as value,cu.code as currency,ct.exchangerate as exchange_rate,ct.contractvalue*ct.exchangerate as converted_value,coalesce(cc.name||' '||cc.surname,'') as client_signatory,coalesce(u.name||' '||u.surname,'') as company_signatory,ct.information from contracts ct join clients c on c.id=ct.clientid left join contracttypes t on t.id=ct.type left join currency cu on cu.id=ct.currency left join contactclients cc on cc.id=ct.clientsign left join users u on u.id=ct.companysign where (:recordId is null or ct.id=:recordId)",
+    "chart": "",
+    "legacyAsset": "contract.jasper"
+  },
+  {
+    "id": "contract_preview",
+    "title": "Latest contract",
+    "group": "Contracts",
+    "description": "Preview the latest matching contract, or choose a specific contract ID.",
+    "sql": "select ct.id,c.id as client_id,c.clientname as client,t.description as type,ct.contractdate as signed,ct.datestarted as started,ct.datefinished as expires,ct.status,ct.contractvalue as value,cu.code as currency,ct.exchangerate as exchange_rate,ct.contractvalue*ct.exchangerate as converted_value,coalesce(cc.name||' '||cc.surname,'') as client_signatory,coalesce(u.name||' '||u.surname,'') as company_signatory,ct.information from contracts ct join clients c on c.id=ct.clientid left join contracttypes t on t.id=ct.type left join currency cu on cu.id=ct.currency left join contactclients cc on cc.id=ct.clientsign left join users u on u.id=ct.companysign where (:recordId is null or ct.id=:recordId) order by ct.contractdate desc,ct.id desc limit 1",
+    "chart": "",
+    "legacyAsset": "contract_preview.jasper"
+  },
+  {
+    "id": "contract_report",
+    "title": "Contract register",
+    "group": "Contracts",
+    "description": "Contract values, currencies, dates and customer information.",
+    "sql": "select ct.id,c.id as client_id,c.clientname as client,t.description as type,ct.contractdate as signed,ct.datestarted as started,ct.datefinished as expires,ct.status,ct.contractvalue as value,cu.code as currency,ct.exchangerate as exchange_rate,ct.contractvalue*ct.exchangerate as converted_value,coalesce(cc.name||' '||cc.surname,'') as client_signatory,coalesce(u.name||' '||u.surname,'') as company_signatory,ct.information from contracts ct join clients c on c.id=ct.clientid left join contracttypes t on t.id=ct.type left join currency cu on cu.id=ct.currency left join contactclients cc on cc.id=ct.clientsign left join users u on u.id=ct.companysign",
+    "chart": "",
+    "legacyAsset": "contract_report.jasper"
+  },
+  {
+    "id": "finishing_contracts",
+    "title": "Expiring contracts",
+    "group": "Contracts",
+    "description": "Contracts expiring within the selected date window.",
+    "sql": "select ct.id,c.id as client_id,c.clientname as client,t.description as type,ct.contractdate as signed,ct.datestarted as started,ct.datefinished as expires,ct.status,ct.contractvalue as value,cu.code as currency,ct.exchangerate as exchange_rate,ct.contractvalue*ct.exchangerate as converted_value,coalesce(cc.name||' '||cc.surname,'') as client_signatory,coalesce(u.name||' '||u.surname,'') as company_signatory,ct.information from contracts ct join clients c on c.id=ct.clientid left join contracttypes t on t.id=ct.type left join currency cu on cu.id=ct.currency left join contactclients cc on cc.id=ct.clientsign left join users u on u.id=ct.companysign where ct.datefinished>=:fromDate and ct.datefinished<:toDate",
+    "chart": "",
+    "legacyAsset": "finishing_contracts.jasper"
+  },
+  {
+    "id": "history",
+    "title": "Service history",
+    "group": "Service",
+    "description": "Chronological service notes and recorded time.",
+    "sql": "select l.id,c.clientname as client,i.id as interaction,u.username as owner,l.createddate as logged,l.note,l.interactionstatus as status,l.timeperiod as hours,t.description as type from interactionlogs l join interactionservices i on i.id=l.interactionid join contactclients cc on cc.id=i.clientcontactid join clients c on c.id=cc.clientid left join users u on u.id=l.userid left join interactionservicetypes t on t.id=l.interactiontype order by l.createddate desc",
+    "chart": "",
+    "legacyAsset": "history.jasper"
+  },
+  {
+    "id": "interaction",
+    "title": "Service register",
+    "group": "Service",
+    "description": "Customer interactions, owners, dates, time and costs.",
+    "sql": "select i.id,c.id as client_id,c.clientname as client,u.name||' '||u.surname as owner,a.aimdescription as aim,cat.description as category,i.datestarted as started,i.datefinished as finished,i.period as hours,i.status,i.price,i.othercost as other_cost,cu.code as currency,i.exchangerate as exchange_rate,(i.price+i.othercost)*i.exchangerate as converted_cost from interactionservices i join contactclients cc on cc.id=i.clientcontactid join clients c on c.id=cc.clientid left join users u on u.id=i.usermodified left join aims a on a.id=i.aimid left join interactioncategories cat on cat.id=i.categoryid left join currency cu on cu.id=i.currency",
+    "chart": "",
+    "legacyAsset": "interaction.jasper"
+  },
+  {
+    "id": "InteractionService",
+    "title": "Interaction details",
+    "group": "Service",
+    "description": "Service details for the selected interaction ID.",
+    "sql": "select i.id,c.id as client_id,c.clientname as client,u.name||' '||u.surname as owner,a.aimdescription as aim,cat.description as category,i.datestarted as started,i.datefinished as finished,i.period as hours,i.status,i.price,i.othercost as other_cost,cu.code as currency,i.exchangerate as exchange_rate,(i.price+i.othercost)*i.exchangerate as converted_cost from interactionservices i join contactclients cc on cc.id=i.clientcontactid join clients c on c.id=cc.clientid left join users u on u.id=i.usermodified left join aims a on a.id=i.aimid left join interactioncategories cat on cat.id=i.categoryid left join currency cu on cu.id=i.currency where (:recordId is null or i.id=:recordId)",
+    "chart": "",
+    "legacyAsset": "InteractionService.jasper"
+  },
+  {
+    "id": "logs",
+    "title": "Interaction notes",
+    "group": "Service",
+    "description": "Work notes and logged hours for the selected interaction.",
+    "sql": "select l.id,c.clientname as client,i.id as interaction,u.username as owner,l.createddate as logged,l.note,l.interactionstatus as status,l.timeperiod as hours,t.description as type from interactionlogs l join interactionservices i on i.id=l.interactionid join contactclients cc on cc.id=i.clientcontactid join clients c on c.id=cc.clientid left join users u on u.id=l.userid left join interactionservicetypes t on t.id=l.interactiontype where (:recordId is null or i.id=:recordId)",
+    "chart": "",
+    "legacyAsset": "logs.jasper"
+  },
+  {
+    "id": "request",
+    "title": "Customer requests",
+    "group": "Service",
+    "description": "Service requests with claim, owner and priority.",
+    "sql": "select r.id,c.clientname as client,cc.name||' '||cc.surname as contact,u.username as owner,cl.claimdescription as claim,p.priorityname as priority,r.status,r.description,r.createddate as created from requests r join contactclients cc on cc.id=r.clientcontactid join clients c on c.id=cc.clientid left join users u on u.id=r.userid left join claims cl on cl.id=r.claimid left join priorities p on p.id=r.priority",
+    "chart": "",
+    "legacyAsset": "request.jasper"
+  },
+  {
+    "id": "service_aim",
+    "title": "Service objectives",
+    "group": "Service",
+    "description": "Interaction volumes by service objective.",
+    "sql": "select a.aimdescription as aim,count(i.id) as total from aims a left join interactionservices i on i.aimid=a.id where a.isactive=true group by a.id,a.aimdescription",
+    "chart": "total",
+    "legacyAsset": "service_aim.jasper"
+  },
+  {
+    "id": "service_analysis",
+    "title": "Service growth",
+    "group": "Service",
+    "description": "Interaction volumes by month.",
+    "sql": "select to_char(datestarted,'YYYY-MM') as month,count(*) as total,sum(period) as hours from interactionservices group by month",
+    "chart": "total",
+    "legacyAsset": "service_analysis.jasper"
+  },
+  {
+    "id": "service_contract",
+    "title": "Contracted service",
+    "group": "Service",
+    "description": "Interactions marked as covered by a contract.",
+    "sql": "select case when contract then 'Contract covered' else 'Without contract' end as coverage,count(*) as total from interactionservices group by contract",
+    "chart": "total",
+    "legacyAsset": "service_contract.jasper"
+  },
+  {
+    "id": "service_priority",
+    "title": "Service priorities",
+    "group": "Service",
+    "description": "Workload distribution by priority.",
+    "sql": "select p.priorityname as priority,count(i.id) as total from priorities p left join interactionservices i on i.priority=p.id where p.isactive=true group by p.id,p.priorityname",
+    "chart": "total",
+    "legacyAsset": "service_priority.jasper"
+  },
+  {
+    "id": "service_type",
+    "title": "Service channels",
+    "group": "Service",
+    "description": "Interaction channel codes from the legacy Place field.",
+    "sql": "select case place when 0 then 'Online' when 1 then 'At office' when 2 then 'Outside office' else 'Other' end as channel,count(*) as total from interactionservices group by place",
+    "chart": "total",
+    "legacyAsset": "service_type.jasper"
+  },
+  {
+    "id": "uncontactedclient_report",
+    "title": "Clients needing follow-up",
+    "group": "Clients",
+    "description": "Active clients without an interaction in the selected window.",
+    "sql": "select c.id,c.clientname as client,c.phone,c.mobilephone as mobile,c.email,c.clientsincedate as client_since from clients c where not exists(select 1 from interactionservices i join contactclients cc on cc.id=i.clientcontactid where cc.clientid=c.id)",
+    "chart": "",
+    "legacyAsset": "uncontactedclient_report.jasper"
+  },
+  {
+    "id": "user_performance",
+    "title": "Team activity",
+    "group": "Team",
+    "description": "Interactions, notes and logged time per user; assignment counts are shown separately.",
+    "sql": "select u.id,u.username as owner,(select count(*) from interactionservices i where i.usermodified=u.id) as interactions,(select count(*) from interactionlogs l where l.userid=u.id) as notes,(select coalesce(sum(l.timeperiod),0) from interactionlogs l where l.userid=u.id) as logged_hours,(select count(*) from assigns a join interactionservices i on i.id=a.interactionid where a.userid=u.id and a.isactive=true) as assignments from users u where u.isactive=true and (:userId is null or u.id=:userId)",
+    "chart": "interactions",
+    "legacyAsset": "user_performance.jasper"
+  }
+]

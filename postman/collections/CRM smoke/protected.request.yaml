@@ -1,0 +1,10 @@
+$kind: http-request
+name: Anonymous client access denied
+order: 2000
+method: GET
+url: http://localhost:8080/api/records/clients
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('Anonymous access denied', () => pm.response.to.have.status(401));

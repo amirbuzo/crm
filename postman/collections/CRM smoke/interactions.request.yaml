@@ -1,0 +1,10 @@
+$kind: http-request
+name: Interaction workspace requires authentication
+order: 5000
+method: GET
+url: http://localhost:8080/api/interactions
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('Interaction workspace is protected', () => pm.response.to.have.status(401));

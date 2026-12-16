@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: INFO CRM Embedded Assistant
+  version: 1.0.0
+  description: Local JVM inference over authenticated, read-only CRM tools. No model or SQL HTTP proxy.
+servers:
+  - url: http://localhost:8081
+security:
+  - bearer: []
+paths:
+  /api/assistant/chat:
+    post:
+      operationId: chat
+      description: Conversation owner and configured database tenant are derived from validated JWT identity. Every tool rechecks current account, module and record permissions. References/evidence are server collected. Conversations expire after inactivity and are lost on restart. Analysis channels are never returned. A legacy signed issuer may map to one configured tenant; conflicting tenant claims are denied. No caller-supplied owner/tenant or SQL is accepted.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [question]
+              properties:
+                question: {type: string, minLength: 1, maxLength: 1000}
+                clientId: {type: integer, minimum: 1, nullable: true}
+                conversationId: {type: string, format: uuid, nullable: true}
+      responses:
+        '200':
+          description: Grounded response; evidence contains exact query counts and date windows, and references contain only authorized returned records.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [answer, conversationId, references, evidence]
+                properties:
+                  answer: {type: string}
+                  conversationId: {type: string, format: uuid}
+                  references:
+                    type: array
+                    items:
+                      type: object
+                      required: [resource, id, date]
+                      properties:
+                        resource: {type: string}
+                        id: {type: integer}
+                        date: {type: string, nullable: true}
+                  evidence:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        tool: {type: string}
+                        retrievedAt: {type: string, format: date-time}
+                        result: {type: object, additionalProperties: true}
+        '400': {description: Invalid input or malformed request}
+        '401':
+          description: Invalid or expired token, revoked or inactive account, or conflicting tenant claim.
+        '403': {description: CRM module access denied}
+        '404': {description: Client or conversation unavailable to this identity}
+        '409': {description: Conversation in use or permissions changed during generation}
+        '429':
+          description: Inference capacity or conversation quota reached.
+          headers:
+            Retry-After:
+              description: Delay in seconds before retrying.
+              schema: {type: integer}
+        '503':
+          description: Model or database unavailable, generation budget exhausted, or unsupported model response.
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer, bearerFormat: JWT}

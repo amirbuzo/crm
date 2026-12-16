@@ -1,0 +1,16 @@
+$kind: http-request
+description: Interaction work logs require access to their parent interaction in addition to log permissions. The server sets the author on creation and preserves it on updates; a log cannot change parent. Other resources follow catalog module and record grants.
+url: "{{baseUrl}}/api/records/:resource/:id"
+method: DELETE
+pathVariables:
+  - key: resource
+    value: string
+    disabled: false
+    description: "(Required) "
+  - key: id
+    value: "7888"
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/deleteapirecordsresourceid.resources/examples
+order: 3000

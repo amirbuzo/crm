@@ -1,0 +1,13 @@
+{
+  "passed": 6,
+  "failed": 0,
+  "target": "Live Docker PostgreSQL + stateless backend + Angular gateway",
+  "checks": [
+    "service.demo: role boundaries, all three periods, dashboard links and KPI counts",
+    "marketing.demo: role boundaries, all three periods, dashboard links and KPI counts",
+    "administrator.demo: role boundaries, all three periods, dashboard links and KPI counts",
+    "Service account has assigned work",
+    "Marketing portfolio includes assigned contacts and follow-ups",
+    "Dashboard honors per-record client allowlist and explicit request read denial"
+  ]
+}

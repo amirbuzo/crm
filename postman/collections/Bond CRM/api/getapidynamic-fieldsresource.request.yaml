@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/dynamic-fields/:resource"
+method: GET
+pathVariables:
+  - key: resource
+    value: string
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/getapidynamic-fieldsresource.resources/examples
+order: 11000

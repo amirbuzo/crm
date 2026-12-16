@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/tasks"
+method: GET
+settings: {}
+examples: ./.resources/getapitasks.resources/examples
+order: 10000

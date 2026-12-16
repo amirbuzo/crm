@@ -1,0 +1,65 @@
+[
+  {
+    "name": "clients",
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "CONTRACT",
+      "CRM_SERVICE"
+    ],
+    "domain": "clients"
+  },
+  {
+    "name": "contactclients",
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "CONTRACT",
+      "CRM_SERVICE"
+    ],
+    "domain": "clients"
+  },
+  {
+    "name": "contracts",
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "CONTRACT",
+      "CRM_SERVICE"
+    ],
+    "domain": "contracts"
+  },
+  {
+    "name": "interactionservices",
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "EMPLOYEE",
+      "MANAGER",
+      "CRM_SERVICE"
+    ],
+    "domain": "service"
+  },
+  {
+    "name": "interactionlogs",
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "EMPLOYEE",
+      "MANAGER",
+      "CRM_SERVICE"
+    ],
+    "domain": "service"
+  },
+  {
+    "name": "requests",
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "EMPLOYEE",
+      "MANAGER",
+      "CRM_SERVICE"
+    ],
+    "domain": "service"
+  }
+]

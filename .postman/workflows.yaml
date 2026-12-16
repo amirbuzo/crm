@@ -1,0 +1,4 @@
+workflows:
+  syncSpecToCollection:
+    - spec: ../postman/specs/crm.openapi.json
+      collection: ../postman/collections/Bond CRM

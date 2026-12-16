@@ -1,0 +1,146 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/dashboard?days=90&clientId=7888&ownerId=7888"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/json
+  queryParams:
+    days: "90"
+    clientId: "7888"
+    ownerId: "7888"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "workspace": "administration",
+        "user": {
+          "name": "string",
+          "username": "string"
+        },
+        "days": 8482,
+        "generatedAt": "string",
+        "kpis": [
+          {
+            "id": "string",
+            "label": "string",
+            "value": 6714.8666200228035,
+            "resource": "string",
+            "description": "string",
+            "change": 5614.628815092146,
+            "tone": "string"
+          },
+          {
+            "id": "string",
+            "label": "string",
+            "value": 8093.927018344402,
+            "resource": "string",
+            "description": "string",
+            "change": 8466.1306720227,
+            "tone": "string"
+          }
+        ],
+        "widgets": [
+          {
+            "id": "string",
+            "title": "string",
+            "type": "trend",
+            "rows": [
+              {
+                "key_0": 5159
+              },
+              {
+                "key_0": 4511.455115862191,
+                "key_1": 7627.766449004412
+              }
+            ],
+            "description": "string",
+            "columns": [
+              {
+                "key": "string",
+                "label": "string"
+              },
+              {
+                "key": "string",
+                "label": "string"
+              }
+            ],
+            "resource": "string"
+          },
+          {
+            "id": "string",
+            "title": "string",
+            "type": "bars",
+            "rows": [
+              {
+                "key_0": 5062,
+                "key_1": true
+              },
+              {
+                "key_0": 3628.427437506616,
+                "key_1": 793,
+                "key_2": false,
+                "key_3": 9267
+              }
+            ],
+            "description": "string",
+            "columns": [
+              {
+                "key": "string",
+                "label": "string"
+              },
+              {
+                "key": "string",
+                "label": "string"
+              }
+            ],
+            "resource": "string"
+          }
+        ],
+        "actions": [
+          {
+            "label": "string",
+            "resource": "string",
+            "create": true
+          },
+          {
+            "label": "string",
+            "resource": "string",
+            "create": true
+          }
+        ],
+        "filters": {
+          "clients": [
+            {
+              "id": 4757,
+              "label": "string"
+            },
+            {
+              "id": 7908,
+              "label": "string"
+            }
+          ],
+          "owners": [
+            {
+              "id": 7346,
+              "label": "string"
+            },
+            {
+              "id": 5165,
+              "label": "string"
+            }
+          ]
+        }
+      }
+order: 1000

@@ -1,0 +1,15 @@
+$kind: http-request
+description: Only logs for this visible interaction and permitted log records; includes count and total hours.
+url: "{{baseUrl}}/api/interactions/:id/logs?page=7888&size=7888"
+method: GET
+queryParams:
+  page: "7888"
+  size: "7888"
+pathVariables:
+  - key: id
+    value: "7888"
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/interaction Timeline.resources/examples
+order: 1000

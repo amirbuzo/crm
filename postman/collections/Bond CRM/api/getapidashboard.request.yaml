@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/dashboard"
+method: GET
+settings: {}
+examples: ./.resources/getapidashboard.resources/examples
+order: 3000

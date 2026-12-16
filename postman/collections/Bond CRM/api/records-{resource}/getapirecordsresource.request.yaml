@@ -1,0 +1,31 @@
+$kind: http-request
+description: Interaction work logs require access to their parent interaction in addition to log permissions. The server sets the author on creation and preserves it on updates; a log cannot change parent. Other resources follow catalog module and record grants.
+url: "{{baseUrl}}/api/records/:resource?page=7888&size=7888&q=string&active=true"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: page
+    value: "7888"
+    disabled: false
+    description: Zero based; default 0
+  - key: size
+    value: "7888"
+    disabled: false
+    description: 1–100; default 25
+  - key: q
+    value: string
+    disabled: false
+    description: Case insensitive text search
+  - key: active
+    value: "true"
+    disabled: false
+    description: Default true
+pathVariables:
+  - key: resource
+    value: string
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/getapirecordsresource.resources/examples
+order: 1000

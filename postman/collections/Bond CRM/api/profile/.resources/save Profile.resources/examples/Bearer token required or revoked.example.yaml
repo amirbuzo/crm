@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/profile"
+  method: PUT
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "version": 1278,
+        "name": "string",
+        "surname": "string",
+        "email": "string",
+        "phone": "string",
+        "mobile": "string",
+        "address": "string",
+        "language": "string",
+        "theme": "string",
+        "currency": "string",
+        "dateformat": "string"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: text/plain
+  body:
+    type: text
+    content: ""
+order: 3000

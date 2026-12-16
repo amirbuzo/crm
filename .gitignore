@@ -1,0 +1,9 @@
+**/target/
+**/node_modules/
+**/.angular/
+frontend/dist/
+.env
+*.log
+verification-local.json
+frontend/test-results/
+frontend/playwright-report/

@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/schedule?from=1979-09-02&to=1979-09-02"
+method: GET
+queryParams:
+  - key: from
+    value: "1979-09-02"
+    disabled: false
+    description: "(Required) "
+  - key: to
+    value: "1979-09-02"
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/getapischedule.resources/examples
+order: 9000

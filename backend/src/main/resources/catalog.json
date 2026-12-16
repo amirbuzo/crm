@@ -1,0 +1,3726 @@
+[
+  {
+    "name": "assigns",
+    "label": "Assigns",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "interactionid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "interactionservices"
+      },
+      {
+        "name": "userid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "users"
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "EMPLOYEE",
+      "MANAGER",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "service"
+  },
+  {
+    "name": "company",
+    "label": "Company",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "nipt",
+        "type": "varchar(250)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "name",
+        "type": "varchar(250)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "status",
+        "type": "varchar(250)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "representative",
+        "type": "varchar(250)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "region",
+        "type": "varchar(250)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "CONTRACT",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "clients"
+  },
+  {
+    "name": "userrights",
+    "label": "User Rights",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "name",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "description",
+        "type": "varchar(200)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "roleid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "roles"
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": false,
+    "domain": "identity"
+  },
+  {
+    "name": "aims",
+    "label": "Aims",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "aimdescription",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "service"
+  },
+  {
+    "name": "bussinesstypes",
+    "label": "Bussiness Types",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "bussinesstype",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": false,
+    "domain": "identity"
+  },
+  {
+    "name": "cities",
+    "label": "Cities",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "description",
+        "type": "varchar(200)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "stateid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "states"
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": false,
+    "domain": "identity"
+  },
+  {
+    "name": "claims",
+    "label": "Claims",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "claimdescription",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "service"
+  },
+  {
+    "name": "clients",
+    "label": "Clients",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "clientname",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "legalstatus",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "bussinesstype",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "bussinesstypes"
+      },
+      {
+        "name": "phone",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "mobilephone",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "administrator",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "nipt",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "otherinformation",
+        "type": "text",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "priority",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "priorities"
+      },
+      {
+        "name": "clientsincedate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "fax",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "address",
+        "type": "varchar(100)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "email",
+        "type": "varchar(70)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "website",
+        "type": "varchar(80)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "city",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "cities"
+      },
+      {
+        "name": "numberofemployee",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "status",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "useridassistent",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "users"
+      },
+      {
+        "name": "usermodified",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "CONTRACT",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "clients"
+  },
+  {
+    "name": "contactclients",
+    "label": "Contact Clients",
+    "columns": [
+      {
+        "name": "clientid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "clients"
+      },
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "name",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "surname",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "position",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "departament",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "email",
+        "type": "varchar(100)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "officeaddress",
+        "type": "varchar(100)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "information",
+        "type": "text",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "officenumber",
+        "type": "varchar(100)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "mobilephone",
+        "type": "varchar(100)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "fax",
+        "type": "varchar(100)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "usermodified",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "CONTRACT",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "clients"
+  },
+  {
+    "name": "contracts",
+    "label": "Contracts",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "clientid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "clients"
+      },
+      {
+        "name": "type",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "contracttypes"
+      },
+      {
+        "name": "datestarted",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "datefinished",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "status",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "contractvalue",
+        "type": "decimal(19,4)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "currency",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "currency"
+      },
+      {
+        "name": "exchangerate",
+        "type": "double precision",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "information",
+        "type": "text",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "contractdate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "clientsign",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "companysign",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "usermodified",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "CONTRACT",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "contracts"
+  },
+  {
+    "name": "contracttypes",
+    "label": "Contract Types",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "description",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "CONTRACT",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "contracts"
+  },
+  {
+    "name": "email",
+    "label": "Email",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "email",
+        "type": "varchar(200)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "password",
+        "type": "varchar(200)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": false,
+    "domain": "identity"
+  },
+  {
+    "name": "eventcategories",
+    "label": "Event Categories",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "description",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "MARKETING"
+    ],
+    "readonly": false,
+    "domain": "marketing"
+  },
+  {
+    "name": "events",
+    "label": "Events",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "contactid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "potentialcontacts"
+      },
+      {
+        "name": "contactway",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "contactdate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "category",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "eventcategories"
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "information",
+        "type": "varchar(1000)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "recontact",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "recontactdate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "recontactway",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "MARKETING"
+    ],
+    "readonly": false,
+    "domain": "marketing"
+  },
+  {
+    "name": "interactioncategories",
+    "label": "Interaction Categories",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "description",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "EMPLOYEE",
+      "MANAGER",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "service"
+  },
+  {
+    "name": "interactionservicetypes",
+    "label": "Interaction Service Types",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "description",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "service"
+  },
+  {
+    "name": "interactionservices",
+    "label": "Interaction Services",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "clientcontactid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "contactclients"
+      },
+      {
+        "name": "usermodified",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "place",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "datestarted",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "datefinished",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "aimid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "aims"
+      },
+      {
+        "name": "userdescription",
+        "type": "text",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "status",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "priority",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "priorities"
+      },
+      {
+        "name": "contract",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "price",
+        "type": "double precision",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "othercost",
+        "type": "double precision",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "currency",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "currency"
+      },
+      {
+        "name": "exchangerate",
+        "type": "double precision",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "period",
+        "type": "double precision",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "categoryid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "interactioncategories"
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "EMPLOYEE",
+      "MANAGER",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "service"
+  },
+  {
+    "name": "interactionlogs",
+    "label": "Interaction Logs",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "interactionid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "interactionservices"
+      },
+      {
+        "name": "userid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "note",
+        "type": "text",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "interactionstatus",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "timeperiod",
+        "type": "double precision",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "interactiontype",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "interactionservicetypes"
+      },
+      {
+        "name": "contactid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "type",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "interactionservicetypes"
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "EMPLOYEE",
+      "MANAGER",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "service"
+  },
+  {
+    "name": "potentialclients",
+    "label": "Potential Clients",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "name",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "phone",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "mobilephone",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "priority",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "priorities"
+      },
+      {
+        "name": "address",
+        "type": "varchar(100)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "email",
+        "type": "varchar(70)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "information",
+        "type": "varchar(1000)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "status",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "MARKETING"
+    ],
+    "readonly": false,
+    "domain": "marketing"
+  },
+  {
+    "name": "potentialcontactcategories",
+    "label": "Potential Contact Categories",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "description",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "MARKETING"
+    ],
+    "readonly": false,
+    "domain": "marketing"
+  },
+  {
+    "name": "potentialcontacts",
+    "label": "Potential Contacts",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "potentialclient",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "potentialclients"
+      },
+      {
+        "name": "name",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "surname",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "phone",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "mobilephone",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "email",
+        "type": "varchar(70)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "priority",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "priorities"
+      },
+      {
+        "name": "address",
+        "type": "varchar(100)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "userassign",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "users"
+      },
+      {
+        "name": "category",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "potentialcontactcategories"
+      },
+      {
+        "name": "referenca",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "referenca"
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "information",
+        "type": "text",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "status",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "MARKETING"
+    ],
+    "readonly": false,
+    "domain": "marketing"
+  },
+  {
+    "name": "priorities",
+    "label": "Priorities",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "priorityname",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "service"
+  },
+  {
+    "name": "referenca",
+    "label": "Referenca",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "description",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "MARKETING"
+    ],
+    "readonly": false,
+    "domain": "marketing"
+  },
+  {
+    "name": "requests",
+    "label": "Requests",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "clientcontactid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "contactclients"
+      },
+      {
+        "name": "userid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "users"
+      },
+      {
+        "name": "claimid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "claims"
+      },
+      {
+        "name": "status",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "priority",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "priorities"
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN",
+      "SUPERUSER",
+      "EMPLOYEE",
+      "MANAGER",
+      "CRM_SERVICE"
+    ],
+    "readonly": false,
+    "domain": "service"
+  },
+  {
+    "name": "roles",
+    "label": "Roles",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "name",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "description",
+        "type": "varchar(300)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": false,
+    "domain": "identity"
+  },
+  {
+    "name": "states",
+    "label": "States",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "code",
+        "type": "varchar(20)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "description",
+        "type": "varchar(200)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": false,
+    "domain": "identity"
+  },
+  {
+    "name": "logs",
+    "label": "LOGS",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "log_timestamp",
+        "type": "timestamp",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "log_level",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "thread_name",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "class_name",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "log_message",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_full",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_short",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_class_name",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_file_name",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_line_number",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_method_name",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_message",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_localized_message",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "user_id",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "username",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "objecttype",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "action",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "appid",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "usersession",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "event",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "objectid",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "moduleid",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "resultid",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": true,
+    "domain": "reporting"
+  },
+  {
+    "name": "currency",
+    "label": "Currency",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "code",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "description",
+        "type": "varchar(200)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "userid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isdefault",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "deleted",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": false,
+    "domain": "identity"
+  },
+  {
+    "name": "userentitypermission",
+    "label": "User Entity Permission",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "userrefid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "entitytype",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "entityid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "userid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "deleted",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "resource",
+        "type": "varchar(50)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "readright",
+        "type": "boolean",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "writeright",
+        "type": "boolean",
+        "required": false,
+        "identity": false,
+        "managed": false
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": false,
+    "domain": "identity"
+  },
+  {
+    "name": "userpermission",
+    "label": "User Permission",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "userrefid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "users"
+      },
+      {
+        "name": "rightrefid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false,
+        "reference": "userrights"
+      },
+      {
+        "name": "readright",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "writeright",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "executeright",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "deleted",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": false,
+    "domain": "identity"
+  },
+  {
+    "name": "users",
+    "label": "Users",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "name",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "surname",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "username",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "userpass",
+        "type": "varchar(255)",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "address",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "phone",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "mobile",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "type",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "userid",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": true,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "deleted",
+        "type": "int",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "theme",
+        "type": "varchar(50)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "language",
+        "type": "varchar(50)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "currency",
+        "type": "varchar(50)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usercreated",
+        "type": "int",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "dateformat",
+        "type": "varchar(50)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "email",
+        "type": "varchar(100)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "gender",
+        "type": "boolean",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "birthday",
+        "type": "timestamp",
+        "required": false,
+        "identity": false,
+        "managed": false
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": false,
+    "domain": "identity"
+  },
+  {
+    "name": "dynamicfield",
+    "label": "Dynamic fields",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "fieldkey",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "label",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "length",
+        "type": "integer",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "requiredmessage",
+        "type": "varchar(255)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "type",
+        "type": "varchar(50)",
+        "required": true,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "entitytype",
+        "type": "varchar(50)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "mask",
+        "type": "varchar(50)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "regex",
+        "type": "varchar(100)",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "createddate",
+        "type": "timestamp",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "modifieddate",
+        "type": "timestamp",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "isactive",
+        "type": "boolean",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "usercreated",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "usermodified",
+        "type": "integer",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "version",
+        "type": "bigint",
+        "required": false,
+        "identity": false,
+        "managed": true
+      },
+      {
+        "name": "attributes",
+        "type": "jsonb",
+        "required": false,
+        "identity": false,
+        "managed": true
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": false,
+    "domain": "identity"
+  },
+  {
+    "name": "eventlog",
+    "label": "Audit log",
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "identity": true,
+        "managed": true
+      },
+      {
+        "name": "log_timestamp",
+        "type": "timestamp",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "log_level",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "thread_name",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "class_name",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "log_message",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_full",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_short",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_class_name",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_file_name",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_line_number",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_method_name",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_message",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "ex_localized_message",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "user_id",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "username",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "objecttype",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "action",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "appid",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "usersession",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "event",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "objectid",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "moduleid",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      },
+      {
+        "name": "resultid",
+        "type": "text",
+        "required": false,
+        "identity": false,
+        "managed": false
+      }
+    ],
+    "roles": [
+      "ADMIN"
+    ],
+    "readonly": true,
+    "domain": "reporting"
+  }
+]

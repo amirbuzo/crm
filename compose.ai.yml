@@ -1,0 +1,45 @@
+services:
+  backend-ai:
+    build: ./backend-ai
+    restart: unless-stopped
+    environment:
+      AI_DATABASE_URL: jdbc:postgresql://postgres:5432/crm
+      AI_DB_USER: ${AI_DB_USER:-crm_ai_reader}
+      AI_DB_PASSWORD: ${AI_DB_PASSWORD:?Set AI_DB_PASSWORD for the dedicated SELECT-only account}
+      CRM_JWT_SECRET: ${CRM_JWT_SECRET:?Use the existing CRM JWT signing key}
+      AI_TENANT_ID: ${AI_TENANT_ID:-crm}
+      AI_REQUIRE_TENANT_CLAIM: ${AI_REQUIRE_TENANT_CLAIM:-false}
+      AI_TIME_ZONE: ${AI_TIME_ZONE:-UTC}
+      AI_MODEL_TAG: ${AI_MODEL_TAG:-qwen3:4b}
+      OLLAMA_BASE_URL: http://ollama:11434
+      AI_CONCURRENCY: ${AI_CONCURRENCY:-1}
+      AI_CONTEXT_TOKENS: ${AI_CONTEXT_TOKENS:-2048}
+      AI_OUTPUT_TOKENS: ${AI_OUTPUT_TOKENS:-384}
+      AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-180}
+      JAVA_TOOL_OPTIONS: ${AI_JAVA_TOOL_OPTIONS:--Xms256m -Xmx1g}
+    ports: ["${AI_BIND_ADDRESS:-127.0.0.1}:8081:8081"]
+    read_only: true
+    tmpfs: ["/tmp:size=128m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${AI_MEMORY_LIMIT:-3g}
+    cpus: ${AI_CPUS:-4}
+    depends_on:
+      postgres: {condition: service_healthy}
+      ollama: {condition: service_healthy}
+  ollama:
+    image: ollama/ollama
+    restart: unless-stopped
+    volumes:
+      - ollama-data:/root/.ollama
+    ports: ["127.0.0.1:11434:11434"]
+    healthcheck:
+      test: ["CMD", "ollama", "ls"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    mem_limit: ${OLLAMA_MEMORY_LIMIT:-8g}
+    cpus: ${OLLAMA_CPUS:-8}
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  ollama-data:

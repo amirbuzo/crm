@@ -1,0 +1,42 @@
+{
+  "timeZone": "AI_TIME_ZONE (defaults to UTC). CRM date columns are PostgreSQL timestamp without time zone; date filters are inclusive local dates compiled as [start-of-day, day-after-end).",
+  "prospects": {
+    "definition": "One prospect is one potentialclients row; count distinct potentialclients.id where isactive=true. Status 0=Unknown, 1=Early stage, 2=Mature. All three statuses are prospects; use status=2 only when the question explicitly asks for mature/qualified prospects.",
+    "dateField": "createddate",
+    "archived": "Exclude isactive=false rows.",
+    "duplicates": "Distinct primary key. No name, email, phone, or contact based deduplication is defined."
+  },
+  "interactionLogs": {
+    "definition": "An interaction log is one interactionlogs row. Count distinct log IDs; an interacted-client count is count distinct clients.id through interactionlogs -> interactionservices -> contactclients -> clients.",
+    "dateField": "interactionlogs.createddate (the log recording date), not the parent interaction's datestarted.",
+    "archived": "Include only active log, interaction service, contact-client, and client rows.",
+    "channel": "The channel is interactionservices.place: 0=Online, 1=Into Office, 2=Outside Office. Other values have no verified label and must be returned as unknown.",
+    "duplicates": "Count distinct log IDs for logs; distinct client IDs for contacted clients."
+  },
+  "contracts": {
+    "definition": "A contract is active when its row is active, status=0 (legacy label Aktive), and its date interval overlaps the requested local date. For an as-of timestamp, the existing dashboard rule is datestarted<=asOf and datefinished>=asOf. Status 1=Expired; status 2=Cancelled.",
+    "archived": "Exclude isactive=false contract and client rows.",
+    "duplicates": "Count distinct contract IDs; count distinct client IDs only when the question asks for clients."
+  },
+  "clients": {
+    "location": "clients.city references cities.id; cities.stateid references states.id. Search clients.address, cities.description, and states.description. No district or branch field is present in the application catalog.",
+    "identifier": "The repository schema has clients.nipt (varchar), labeled as Tax ID (NIPT) in the Angular CRM. It has no NID/national-ID field in clients or prospects. Do not treat NIPT as NID; ask whether NIPT was intended.",
+    "archived": "Client search and counts exclude isactive=false clients."
+  },
+  "combinedQuery": {
+    "definition": "Clients with active contracts have a contract status=0 and contract dates overlapping the as-of date. No interactions in the last N days means no active interactionservices row with datestarted in the inclusive local date window, joined through active contactclients to that client.",
+    "source": "This matches the repository's active contract KPI and interaction reporting model; interaction records and interaction log notes are separate entities."
+  },
+  "sourceFiles": [
+    "backend/src/main/java/com/bondcrm/reporting/DashboardController.java",
+    "backend/src/main/java/com/bondcrm/reporting/ReportController.java",
+    "backend/src/main/resources/reports.json",
+    "backend/src/main/resources/catalog.json",
+    "frontend/src/legacy-options.ts",
+    "backend/src/main/resources/db/migration/V1__legacy_schema.sql",
+    "backend/src/main/java/com/bondcrm/model/ClientsRecord.java",
+    "backend/src/main/java/com/bondcrm/model/PotentialclientsRecord.java",
+    "backend/src/main/java/com/bondcrm/model/ContractsRecord.java",
+    "backend/src/main/java/com/bondcrm/model/InteractionlogsRecord.java"
+  ]
+}

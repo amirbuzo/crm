@@ -1,0 +1,12 @@
+$kind: http-request
+description: Interaction, allowed related context, assignees and write capabilities. Enforces interaction record access.
+url: "{{baseUrl}}/api/interactions/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "7888"
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/interaction Detail.resources/examples
+order: 1000

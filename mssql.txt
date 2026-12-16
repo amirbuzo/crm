@@ -1,0 +1,666 @@
+ 
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Assigns
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Assigns (
+  [ID] INT NOT NULL IDENTITY,
+  [InteractionID] INT NOT NULL,
+  [UserID] INT NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]),
+  CONSTRAINT [FK_fy5fhi75hrjbjaa39d4mh54gl]
+    FOREIGN KEY ([InteractionID])
+    REFERENCES InteractionServices ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Company
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Company (
+  [ID] INT NOT NULL IDENTITY,
+  [NIPT] VARCHAR(250) NULL,
+  [Name] VARCHAR(250) NULL,
+  [Status] VARCHAR(250) NULL,
+  [Representative] VARCHAR(250) NULL,
+  [Region] VARCHAR(250) NULL,
+  [CreatedDate] DATETIME2(0) NULL,
+  [ModifiedDate] DATETIME2(0) NULL,
+  [version] BIGINT NULL,
+  [isActive] SMALLINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** rams
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE sysdiagrams (
+  [name] VARCHAR(160) NOT NULL,
+  [principal_id] INT NOT NULL,
+  [diagram_id] INT NOT NULL IDENTITY,
+  [version] INT NULL,
+  [definition] VARBINARY(max) NULL,
+  PRIMARY KEY ([diagram_id]),
+  CONSTRAINT [UK_principal_name] UNIQUE  ([principal_id] ASC, [name] ASC));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** hts
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE UserRights (
+  [ID] INT NOT NULL IDENTITY,
+  [Name] VARCHAR(50) NOT NULL,
+  [Description] VARCHAR(200) NOT NULL,
+  [RoleID] INT NOT NULL,
+  [version] BIGINT NULL,
+  [createdDate] DATETIME2(0) NULL,
+  [isActive] SMALLINT NULL,
+  [modifiedDate] DATETIME2(0) NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Aims
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Aims (
+  [ID] INT NOT NULL IDENTITY,
+  [AimDescription] VARCHAR(50) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** ssTypes
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE BussinessTypes (
+  [ID] INT NOT NULL IDENTITY,
+  [BussinessType] VARCHAR(50) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Cities
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Cities (
+  [ID] INT NOT NULL IDENTITY,
+  [Description] VARCHAR(200) NOT NULL,
+  [StateID] INT NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]),
+  CONSTRAINT [FK_o2CRMCities_o2CRMStates]
+    FOREIGN KEY ([StateID])
+    REFERENCES States ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Claims
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Claims (
+  [ID] INT NOT NULL IDENTITY,
+  [ClaimDescription] VARCHAR(50) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Clients
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Clients (
+  [ID] INT NOT NULL,
+  [ClientName] VARCHAR(50) NOT NULL,
+  [LegalStatus] VARCHAR(50) NOT NULL,
+  [BussinessType] INT NOT NULL,
+  [Phone] VARCHAR(50) NOT NULL,
+  [MobilePhone] VARCHAR(50) NOT NULL,
+  [Administrator] VARCHAR(50) NOT NULL,
+  [NIPT] VARCHAR(50) NOT NULL,
+  [OtherInformation] VARCHAR(max) NOT NULL,
+  [Priority] INT NOT NULL,
+  [ClientSinceDate] DATETIME2(0) NOT NULL,
+  [Fax] VARCHAR(50) NOT NULL,
+  [Address] VARCHAR(100) NOT NULL,
+  [Email] VARCHAR(70) NOT NULL,
+  [Website] VARCHAR(80) NOT NULL,
+  [City] INT NOT NULL,
+  [NumberOfEmployee] INT NOT NULL,
+  [Status] INT NOT NULL,
+  [UserIDAssistent] INT NOT NULL,
+  [UserModified] INT NOT NULL,
+  [UserCreated] INT NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  PRIMARY KEY ([ID]),
+  CONSTRAINT [FK_o2CRMClients_o2CRMBussinessTypes]
+    FOREIGN KEY ([BussinessType])
+    REFERENCES BussinessTypes ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT [FK_o2CRMClients_o2CRMPriorities]
+    FOREIGN KEY ([Priority])
+    REFERENCES Priorities ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** Clients
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE ContactClients (
+  [ClientID] INT NOT NULL,
+  [ID] INT NOT NULL IDENTITY,
+  [Name] VARCHAR(50) NOT NULL,
+  [Surname] VARCHAR(50) NOT NULL,
+  [Position] VARCHAR(50) NOT NULL,
+  [Departament] VARCHAR(50) NOT NULL,
+  [Email] VARCHAR(100) NOT NULL,
+  [OfficeAddress] VARCHAR(100) NOT NULL,
+  [Information] VARCHAR(max) NOT NULL,
+  [OfficeNumber] VARCHAR(100) NOT NULL,
+  [MobilePhone] VARCHAR(100) NOT NULL,
+  [Fax] VARCHAR(100) NOT NULL,
+  [UserModified] INT NULL,
+  [UserCreated] INT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  PRIMARY KEY ([ID]),
+  CONSTRAINT [FK_o2CRMContactClients_o2CRMClients]
+    FOREIGN KEY ([ClientID])
+    REFERENCES Clients ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Contracts
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Contracts (
+  [ID] INT NOT NULL IDENTITY,
+  [ClientID] INT NOT NULL,
+  [Type] INT NOT NULL,
+  [DateStarted] DATETIME2(0) NOT NULL,
+  [DateFinished] DATETIME2(0) NOT NULL,
+  [Status] INT NOT NULL,
+  [ContractValue] DECIMAL(19,4) NOT NULL,
+  [Currency] INT NOT NULL,
+  [ExchangeRate] FLOAT NOT NULL,
+  [Information] VARCHAR(max) NOT NULL,
+  [ContractDate] DATETIME2(0) NOT NULL,
+  [ClientSign] INT NOT NULL,
+  [CompanySign] INT NOT NULL,
+  [UserModified] INT NOT NULL,
+  [UserCreated] INT NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  PRIMARY KEY ([ID]),
+  CONSTRAINT [FK_Contracts_Currency]
+    FOREIGN KEY ([Currency])
+    REFERENCES Currency ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT [FK_o2CRMContracts_o2CRMContractTypes]
+    FOREIGN KEY ([Type])
+    REFERENCES ContractTypes ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** tTypes
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE ContractTypes (
+  [ID] INT NOT NULL IDENTITY,
+  [Description] VARCHAR(50) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Email
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Email (
+  [ID] INT NOT NULL IDENTITY,
+  [Email] VARCHAR(200) NOT NULL,
+  [Password] VARCHAR(200) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** tegories
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE EventCategories (
+  [ID] INT NOT NULL IDENTITY,
+  [Description] VARCHAR(50) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Events
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Events (
+  [ID] INT NOT NULL IDENTITY,
+  [ContactID] INT NOT NULL,
+  [ContactWay] VARCHAR(50) NOT NULL,
+  [ContactDate] DATETIME2(0) NOT NULL,
+  [Category] INT NOT NULL,
+  [UserCreated] INT NOT NULL,
+  [Information] VARCHAR(1000) NOT NULL,
+  [ReContact] SMALLINT NOT NULL,
+  [ReContactDate] DATETIME2(0) NOT NULL,
+  [ReContactWay] INT NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  PRIMARY KEY ([ID]),
+  CONSTRAINT [FK_o2CRMEvents_o2CRMEventCategories]
+    FOREIGN KEY ([Category])
+    REFERENCES EventCategories ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** tionCategories
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE InteractionCategories (
+  [ID] INT NOT NULL IDENTITY,
+  [Description] VARCHAR(50) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** tionServiceTypes
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE InteractionServiceTypes (
+  [ID] INT NOT NULL IDENTITY,
+  [Description] VARCHAR(50) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** tionServices
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE InteractionServices (
+  [ID] INT NOT NULL IDENTITY,
+  [ClientContactID] INT NOT NULL,
+  [UserModified] INT NOT NULL,
+  [Place] INT NOT NULL,
+  [DateStarted] DATETIME2(0) NOT NULL,
+  [DateFinished] DATETIME2(0) NOT NULL,
+  [AimID] INT NOT NULL,
+  [UserDescription] VARCHAR(max) NOT NULL,
+  [Status] INT NOT NULL,
+  [Priority] INT NOT NULL,
+  [Contract] SMALLINT NOT NULL,
+  [Price] FLOAT NOT NULL,
+  [OtherCost] FLOAT NOT NULL,
+  [Currency] INT NOT NULL,
+  [ExchangeRate] FLOAT NOT NULL,
+  [Period] FLOAT NOT NULL,
+  [UserCreated] INT NOT NULL,
+  [CategoryID] INT NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  PRIMARY KEY ([ID]),
+  CONSTRAINT [FK_InteractionServices_Aims]
+    FOREIGN KEY ([AimID])
+    REFERENCES Aims ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT [FK_InteractionServices_ContactClients]
+    FOREIGN KEY ([ClientContactID])
+    REFERENCES ContactClients ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT [FK_InteractionServices_InteractionCategories]
+    FOREIGN KEY ([CategoryID])
+    REFERENCES InteractionCategories ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** tionLogs
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE InteractionLogs (
+  [ID] INT NOT NULL IDENTITY,
+  [InteractionID] INT NOT NULL,
+  [UserID] INT NOT NULL,
+  [Note] VARCHAR(max) NOT NULL,
+  [InteractionStatus] INT NOT NULL,
+  [TimePeriod] FLOAT NOT NULL,
+  [InteractionType] INT NOT NULL,
+  [ContactID] INT NOT NULL,
+  [Type] INT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [isActive] SMALLINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]),
+  CONSTRAINT [FK_3w06dmbbw26hcfgnf5u624ccr]
+    FOREIGN KEY ([Type])
+    REFERENCES InteractionServiceTypes ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT [FK_Logs_InteractionServices]
+    FOREIGN KEY ([InteractionID])
+    REFERENCES InteractionServices ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT [FK_Logs_InteractionServiceTypes]
+    FOREIGN KEY ([InteractionType])
+    REFERENCES InteractionServiceTypes ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** alClients
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE PotentialClients (
+  [ID] INT NOT NULL IDENTITY,
+  [Name] VARCHAR(50) NOT NULL,
+  [Phone] VARCHAR(50) NOT NULL,
+  [MobilePhone] VARCHAR(50) NOT NULL,
+  [Priority] INT NOT NULL,
+  [Address] VARCHAR(100) NOT NULL,
+  [Email] VARCHAR(70) NOT NULL,
+  [Information] VARCHAR(1000) NOT NULL,
+  [Status] INT NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [UserCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** alContactCategories
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE PotentialContactCategories (
+  [ID] INT NOT NULL IDENTITY,
+  [Description] VARCHAR(50) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** alContacts
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE PotentialContacts (
+  [ID] INT NOT NULL,
+  [PotentialClient] INT NOT NULL,
+  [Name] VARCHAR(50) NOT NULL,
+  [Surname] VARCHAR(50) NOT NULL,
+  [Phone] VARCHAR(50) NOT NULL,
+  [MobilePhone] VARCHAR(50) NOT NULL,
+  [Email] VARCHAR(70) NOT NULL,
+  [Priority] INT NOT NULL,
+  [Address] VARCHAR(100) NOT NULL,
+  [UserAssign] INT NOT NULL,
+  [Category] INT NOT NULL,
+  [Referenca] INT NOT NULL,
+  [UserCreated] INT NOT NULL,
+  [Information] VARCHAR(max) NOT NULL,
+  [Status] INT NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  PRIMARY KEY ([ID]),
+  CONSTRAINT [FK_o2CRMPotentialContacts_o2CRMPotentialContactCategories]
+    FOREIGN KEY ([Category])
+    REFERENCES PotentialContactCategories ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT [FK_o2CRMPotentialContacts_o2CRMPotentialClients]
+    FOREIGN KEY ([PotentialClient])
+    REFERENCES PotentialClients ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT [FK_o2CRMPotentialContacts_o2CRMReferences]
+    FOREIGN KEY ([Referenca])
+    REFERENCES Referenca ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** ies
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Priorities (
+  [ID] INT NOT NULL IDENTITY,
+  [PriorityName] VARCHAR(50) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Referenca
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Referenca (
+  [ID] INT NOT NULL IDENTITY,
+  [Description] VARCHAR(50) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Requests
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Requests (
+  [ID] INT NOT NULL IDENTITY,
+  [ClientContactID] INT NOT NULL,
+  [UserID] INT NOT NULL,
+  [ClaimID] INT NOT NULL,
+  [Status] INT NOT NULL,
+  [Priority] INT NOT NULL,
+  [Description] VARCHAR(max) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]),
+  CONSTRAINT [FK_o2CRMRequests_o2CRMClaims]
+    FOREIGN KEY ([ClaimID])
+    REFERENCES Claims ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Roles
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Roles (
+  [ID] INT NOT NULL IDENTITY,
+  [NAME] VARCHAR(50) NOT NULL,
+  [DESCRIPTION] VARCHAR(300) NULL,
+  [isActive] SMALLINT NULL,
+  [CreatedDate] DATETIME2(0) NULL,
+  [ModifiedDate] DATETIME2(0) NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table States
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE States (
+  [ID] INT NOT NULL IDENTITY,
+  [Code] VARCHAR(20) NOT NULL,
+  [Description] VARCHAR(200) NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table LOGS
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE LOGS (
+  [ID] INT NOT NULL,
+  [log_timestamp] DATETIME2(0) NULL,
+  [log_level] VARCHAR(max) NULL,
+  [thread_name] VARCHAR(max) NULL,
+  [class_name] VARCHAR(max) NULL,
+  [log_message] VARCHAR(max) NULL,
+  [ex_full] VARCHAR(max) NULL,
+  [ex_short] VARCHAR(max) NULL,
+  [ex_class_name] VARCHAR(max) NULL,
+  [ex_file_name] VARCHAR(max) NULL,
+  [ex_line_number] VARCHAR(max) NULL,
+  [ex_method_name] VARCHAR(max) NULL,
+  [ex_message] VARCHAR(max) NULL,
+  [ex_localized_message] VARCHAR(max) NULL,
+  [user_id] VARCHAR(max) NULL,
+  [username] VARCHAR(max) NULL,
+  [objecttype] VARCHAR(max) NULL,
+  [action] VARCHAR(max) NULL,
+  [appid] VARCHAR(max) NULL,
+  [usersession] VARCHAR(max) NULL,
+  [event] VARCHAR(max) NULL,
+  [objectid] VARCHAR(max) NULL,
+  [moduleid] VARCHAR(max) NULL,
+  [resultid] VARCHAR(max) NULL);
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Currency
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Currency (
+  [ID] INT NOT NULL IDENTITY,
+  [Code] VARCHAR(50) NOT NULL,
+  [Description] VARCHAR(200) NOT NULL,
+  [UserID] INT NOT NULL,
+  [isDefault] INT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [Deleted] INT NOT NULL,
+  [version] BIGINT NULL,
+  [isActive] SMALLINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** ityPermission
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE UserEntityPermission (
+  [ID] INT NOT NULL IDENTITY,
+  [UserRefID] INT NOT NULL,
+  [EntityType] INT NOT NULL,
+  [EntityID] INT NOT NULL,
+  [UserID] INT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [Deleted] INT NOT NULL,
+  [version] BIGINT NULL,
+  [isActive] SMALLINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** les
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE user_roles (
+  [UserID] INT NOT NULL,
+  [Role] INT NOT NULL,
+  CONSTRAINT [FK_h7ny79aoxr4tlyy0jtvtxiiwu]
+    FOREIGN KEY ([Role])
+    REFERENCES Roles ([ID])
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- SQLINES DEMO *** mission
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE UserPermission (
+  [ID] INT NOT NULL IDENTITY,
+  [UserRefID] INT NOT NULL,
+  [RightRefID] INT NOT NULL,
+  [ReadRight] SMALLINT NOT NULL,
+  [WriteRight] SMALLINT NOT NULL,
+  [ExecuteRight] SMALLINT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [Deleted] INT NOT NULL,
+  [version] BIGINT NULL,
+  [isActive] SMALLINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]));
+
+-- SQLINES DEMO *** -----------------------------------------------------------
+-- Table Users
+-- SQLINES DEMO *** -----------------------------------------------------------
+CREATE TABLE Users (
+  [ID] INT NOT NULL IDENTITY,
+  [Name] VARCHAR(50) NOT NULL,
+  [Surname] VARCHAR(50) NOT NULL,
+  [UserName] VARCHAR(50) NOT NULL,
+  [UserPass] VARCHAR(50) NOT NULL,
+  [Address] VARCHAR(50) NOT NULL,
+  [Phone] VARCHAR(50) NOT NULL,
+  [Mobile] VARCHAR(50) NOT NULL,
+  [Type] VARCHAR(50) NOT NULL,
+  [UserID] INT NOT NULL,
+  [CreatedDate] DATETIME2(0) NOT NULL,
+  [ModifiedDate] DATETIME2(0) NOT NULL,
+  [Deleted] INT NOT NULL,
+  [isActive] SMALLINT NOT NULL,
+  [theme] VARCHAR(50) NULL,
+  [language] VARCHAR(50) NULL,
+  [currency] VARCHAR(50) NULL,
+  [version] BIGINT NULL,
+  [userCreated] INT NULL,
+  PRIMARY KEY ([ID]),
+  CONSTRAINT [userss] UNIQUE  ([UserName] ASC));
+/* SET FOREIGN_KEY_CHECKS = 1; */;

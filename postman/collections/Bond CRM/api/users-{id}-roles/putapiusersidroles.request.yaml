@@ -1,0 +1,21 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/users/:id/roles"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "7888"
+    disabled: false
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    [
+      9469,
+      2882
+    ]
+settings: {}
+examples: ./.resources/putapiusersidroles.resources/examples
+order: 2000

@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/users/:id/roles"
+method: GET
+pathVariables:
+  - key: id
+    value: "7888"
+    disabled: false
+    description: "(Required) "
+settings: {}
+examples: ./.resources/getapiusersidroles.resources/examples
+order: 1000

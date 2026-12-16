@@ -1,0 +1,15 @@
+{
+  "passed": 7,
+  "failed": 0,
+  "target": "Live Docker PostgreSQL + stateless backend + Angular gateway",
+  "checks": [
+    "Staff directory authenticated and limited to safe names/roles for all three personas",
+    "Dashboard client/owner filters scoped and invalid or unsupported filters rejected",
+    "Interaction queue search, status/client filters, counts and pagination validated",
+    "Work note linked to current parent/actor, timeline totals, input validation and optimistic status updates",
+    "Generic log updates preserve the original author and cannot change interaction",
+    "Interaction and log record grants enforced in timelines, aggregates, generic access and status writes",
+    "Explicit log module denial hides composer, timeline and aggregates immediately"
+  ],
+  "fixtureCleanup": "deactivated"
+}

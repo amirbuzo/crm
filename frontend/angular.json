@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "projects": {
+    "crm": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "tsConfig": "tsconfig.json",
+            "polyfills": [
+              "zone.js"
+            ],
+            "styles": [
+              "src/styles.css",
+              "src/workspace.css",
+              "src/detail.css",
+              "src/dashboard.css",
+              "src/experience.css",
+              "src/info-crm.css"
+            ],
+            "outputPath": "dist/crm"
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "crm:build"
+          }
+        }
+      }
+    }
+  }
+}

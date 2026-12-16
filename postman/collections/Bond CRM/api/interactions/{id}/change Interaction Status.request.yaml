@@ -1,0 +1,21 @@
+$kind: http-request
+description: Version-checked transition among legacy Started, Pending, Finished, Waiting and Suspended states; audited.
+url: "{{baseUrl}}/api/interactions/:id/status"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "7888"
+    disabled: false
+    description: "(Required) "
+body:
+  type: json
+  content: |-
+    {
+      "status": 5,
+      "version": 8760
+    }
+settings: {}
+examples: ./.resources/change Interaction Status.resources/examples
+order: 3000

@@ -1,0 +1,19 @@
+{
+  "architecture": "one stateless Spring Boot backend + Angular + PostgreSQL",
+  "checks": [
+    "Stateless login; bearer authentication; no session cookies",
+    "One backend exposes all 33 resource models; Angular served by gateway",
+    "All 23 Jasper replacements execute, with metadata, summaries, charts and matching CSV headers",
+    "Bound client/date/search/sort filters and empty report states",
+    "Profile optimistic updates, calendar and personal tasks",
+    "Employee role access enforced",
+    "Per-user write denial and record-level read grants enforced immediately",
+    "Typed custom fields and constrained reference selectors",
+    "Password changes revoke old tokens; disabled users rejected on each request"
+  ],
+  "passed": 9,
+  "failed": 0,
+  "reportPages": 23,
+  "database": "live Docker PostgreSQL",
+  "fixtureCleanup": "deactivated"
+}
