@@ -31,27 +31,36 @@ export const legacyOptions: Record<string,{value:number,label:string}[]> = {
       "label": "Vizite Jashte Zyre"
     }
   ],
-  "clientstatusmap": [
+  "clientlegalstatus": [
     {
       "value": 0,
-      "label": "LEGAL_STATUS_SHA"
+      "label": "SHA"
     },
     {
       "value": 1,
-      "label": "LEGAL_STATUS_SHPK"
+      "label": "SHPK"
     },
     {
       "value": 2,
-      "label": "LEGAL_STATUS_PF"
-    },
+      "label": "Individual (PF)"
+    }
+  ],
+  "clientstage": [
     {
       "value": 3,
-      "label": "Maturuar"
+      "label": "Matured"
     },
     {
       "value": 4,
-      "label": "Fillestar"
+      "label": "Beginner"
     }
+  ],
+  "contactway": [
+    {"value":0,"label":"Phone"},
+    {"value":1,"label":"Email"},
+    {"value":2,"label":"Mobile"},
+    {"value":3,"label":"Office visit"},
+    {"value":4,"label":"Off-site visit"}
   ],
   "potentialclient": [
     {

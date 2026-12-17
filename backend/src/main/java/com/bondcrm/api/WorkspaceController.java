@@ -53,13 +53,13 @@ public class WorkspaceController {
         String resource=target.name();var names=target.columns().stream().map(Catalog.Field::name).toList();
         String label;
         if(resource.equals("users"))label="coalesce(nullif(concat_ws(' ',nullif(name,''),nullif(surname,'')),''),nullif(username,''),'User')";
-        else if(resource.equals("contactclients"))label="coalesce(nullif(concat_ws(' ',nullif(name,''),nullif(surname,'')),''),'Contact')";
+        else if(resource.equals("contactclients"))label="coalesce(nullif(concat_ws(' — ',nullif(c.clientname,''),nullif(concat_ws(' ',nullif(cc.name,''),nullif(cc.surname,'')),'')),''),'Contact')";
         else if(resource.equals("potentialcontacts"))label="coalesce(nullif(concat_ws(' ',nullif(name,''),nullif(surname,'')),''),'Prospect contact')";
         else {
             String column=List.of("clientname","name","description","priorityname","bussinesstype","aimdescription","claimdescription","code","username").stream().filter(names::contains).findFirst().orElseThrow(()->new ResponseStatusException(BAD_REQUEST,"Reference entity has no display name"));
             label="coalesce(nullif(cast(\""+column+"\" as text),''),'Unnamed')";
         }
-        String sql="select id,"+label+" as label from \""+resource+"\""+(names.contains("isactive")?" where isactive=true":"")+" order by id";
+        String sql=resource.equals("contactclients")?"select cc.id,cc.clientid,"+label+" as label from contactclients cc left join clients c on c.id=cc.clientid"+(names.contains("isactive")?" where cc.isactive=true":"")+" order by c.clientname,cc.name,cc.surname":"select id,"+label+" as label from \""+resource+"\""+(names.contains("isactive")?" where isactive=true":"")+" order by id";
         var rows=jdbc.queryForList(sql);var ids=catalog.policy.recordIds(a,resource,"read");
         if(ids!=null)rows.removeIf(r->!ids.contains(((Number)r.get("id")).intValue()));
         return rows;

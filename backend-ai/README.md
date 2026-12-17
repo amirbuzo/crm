@@ -1,6 +1,6 @@
 # INFO CRM AI assistant
 
-`backend-ai` is a standalone Spring Boot service using the exact local Ollama model `qwen3:4b`. It retains authenticated `POST /api/assistant/chat` with per-user CRM permission checks and adds a separate no-credential `POST /api/agent/chat` for loopback/private development use. The agent executes fixed, parameterized Java tools with the dedicated SELECT-only account; structured ad hoc reads are limited to vetted fields that are also checked against the live PostgreSQL catalog. The model cannot submit SQL. Inference runs offline after the Ollama image and model weights are present.
+`backend-ai` is a standalone Spring Boot service using the exact local Ollama model `qwen3.5:9b`. It retains authenticated `POST /api/assistant/chat` with per-user CRM permission checks and adds a separate no-credential `POST /api/agent/chat` for loopback/private development use. The agent executes fixed, parameterized Java tools with the dedicated SELECT-only account; structured ad hoc reads are limited to vetted fields that are also checked against the live PostgreSQL catalog. The model cannot submit SQL. Inference runs offline after the Ollama image and model weights are present.
 
 ## Start under the existing `bond-crm` Compose project
 
@@ -14,7 +14,7 @@ Ollama persists weights in the Docker volume `bond-crm_ollama-data` and exposes 
 
 ```powershell
 docker compose --env-file .env --env-file backend-ai/.env.local -p bond-crm -f compose.yaml -f compose.ai.yml exec ollama ollama ls
-docker compose --env-file .env --env-file backend-ai/.env.local -p bond-crm -f compose.yaml -f compose.ai.yml exec ollama ollama pull qwen3:4b
+docker compose --env-file .env --env-file backend-ai/.env.local -p bond-crm -f compose.yaml -f compose.ai.yml exec ollama ollama pull qwen3.5:9b
 docker compose --env-file .env --env-file backend-ai/.env.local -p bond-crm -f compose.yaml -f compose.ai.yml exec backend-ai wget -qO- http://localhost:8081/actuator/health/readiness
 ```
 
@@ -27,6 +27,10 @@ Review and apply `sql/grants.sql` as a PostgreSQL DBA using the application data
 The verified business-rule catalog is `src/main/resources/crm-business-rules.json`. It is based on `DashboardController`, `ReportController`, report definitions, the backend application catalog, UI status enums and entity mappings. It defines active prospects as distinct active `potentialclients.id` rows, interaction logs by `interactionlogs.createddate`, active contracts by status 0 and overlapping contract dates, and location through city/state/address. It records that NID is absent and NIPT is a separate Tax ID. Configure `AI_TIME_ZONE` (default UTC) to interpret inclusive date ranges; PostgreSQL timestamps are stored without time zones. Unresolved terms are reported as clarification requests.
 
 `POST /api/assistant/chat` continues to require a valid CRM bearer token and enforces that user's tenant, module and record permissions. `POST /api/agent/chat` intentionally has no authentication and uses the global approved read catalog, so the service publishes it only to loopback by default. Do not route this unauthenticated endpoint through the Angular gateway. Change `AI_BIND_ADDRESS` only for an explicitly intended private network.
+
+The authenticated Angular chat now retrieves live, typed records for accessible clients (including counts by business type), prospects and their verified stages, contracts and contract types, client contacts, interactions, interaction logs, requests, and tasks assigned to the signed-in user. Counts are calculated by PostgreSQL before list pagination. Interaction-log counts use `interactionlogs.createddate`; interaction services and their log rows are treated as separate entities. Multi-entity questions trigger reads for each named entity. Pages default to five displayed records, with the exact total and truncation metadata in evidence. The assistant uses Qwen to explain current results; it is not fine-tuned on a copied database dump, so changes to CRM data are visible on the next question.
+
+The model is never given SQL access. Each read uses fixed, parameterized queries through `ai_read` views, with the current tenant and CRM access rules checked for each authenticated request and tool call. The database reader remains SELECT-only. UTF-8 source encoding is set in `frontend/.editorconfig`; Albanian translations and assistant quick-start prompts are stored as Unicode UTF-8 text.
 
 ## Request example
 

@@ -1,6 +1,6 @@
 $kind: http-request
-description: Interaction work logs require access to their parent interaction in addition to log permissions. The server sets the author on creation and preserves it on updates; a log cannot change parent. Other resources follow catalog module and record grants.
-url: "{{baseUrl}}/api/records/:resource?page=7888&size=7888&q=string&active=true"
+description: Catalog-driven, permission-scoped listing with bounded pagination, text search, field filters, and catalog-validated sorting. Interaction work logs require parent interaction access.
+url: "{{baseUrl}}/api/records/:resource?page=0&size=25&q=string&active=true&sort=id&direction=desc&filter.status=0&clientId=1&contactId=1&interactionId=1&potentialClientId=1&potentialContactId=1"
 method: GET
 headers:
   Accept: application/json
@@ -21,6 +21,42 @@ queryParams:
     value: "true"
     disabled: false
     description: Default true
+  - key: sort
+    value: id
+    disabled: false
+    description: Catalog field name to sort by; userpass and attributes are rejected.
+  - key: direction
+    value: desc
+    disabled: false
+    description: asc or desc; default desc.
+  - key: filter.status
+    value: "0"
+    disabled: true
+    description: Typed equality filter. Use filter.<catalog field name>; date values match the supplied calendar day. Use contains.<text field> for case-insensitive substring matching.
+  - key: contains.clientname
+    value: example
+    disabled: true
+    description: Case-insensitive substring filter for a text field.
+  - key: clientId
+    value: "1"
+    disabled: true
+    description: Filter linked contacts, contracts, interactions, requests, and logs by a readable client.
+  - key: contactId
+    value: "1"
+    disabled: true
+    description: Filter interactions and requests by a readable client contact.
+  - key: interactionId
+    value: "1"
+    disabled: true
+    description: Filter work logs by a readable interaction.
+  - key: potentialClientId
+    value: "1"
+    disabled: true
+    description: Filter potential contacts by a readable potential client.
+  - key: potentialContactId
+    value: "1"
+    disabled: true
+    description: Filter follow-up events by a readable potential contact.
 pathVariables:
   - key: resource
     value: string

@@ -1,5 +1,5 @@
 $kind: http-request
-description: Interaction, allowed related context, assignees and write capabilities. Enforces interaction record access.
+description: Interaction details include scoped client and contact context, up to six readable client contracts, the three most recent readable client services, assignees and write capabilities. Enforces interaction and related-record access.
 url: "{{baseUrl}}/api/interactions/:id"
 method: GET
 pathVariables:

@@ -18,8 +18,44 @@ response:
   statusCode: 200
   statusText: OK
   headers:
-    Content-Type: text/plain
+    Content-Type: application/json
   body:
     type: text
-    content: ""
+    content: |-
+      {
+        "interaction": { "id": 7888, "clientcontactid": 25, "status": 1 },
+        "context": {
+          "id": 7888,
+          "title": "Quarterly service review",
+          "client": "Example client",
+          "contact": "Alex Example",
+          "client_id": 12,
+          "starts": "2026-12-17T10:00:00",
+          "finishes": "2026-12-17T11:00:00",
+          "aim": "Account review"
+        },
+        "clientInfo": {
+          "clientname": "Example client",
+          "contact_name": "Alex",
+          "contact_surname": "Example",
+          "business_type": "Professional services",
+          "city": "Tirana"
+        },
+        "contracts": [
+          {
+            "id": 44,
+            "contract_type": "Annual service",
+            "status": 0,
+            "datestarted": "2026-01-01T00:00:00",
+            "datefinished": "2026-12-31T00:00:00",
+            "contractvalue": 1200.00,
+            "currency": "EUR"
+          }
+        ],
+        "recentServices": [],
+        "assignees": [{ "id": 1, "name": "Example Agent" }],
+        "canWrite": true,
+        "canLog": true,
+        "canReadLogs": true
+      }
 order: 1000

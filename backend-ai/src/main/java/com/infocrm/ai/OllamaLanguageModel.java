@@ -57,10 +57,16 @@ public final class OllamaLanguageModel implements LanguageModel {
 
   @Override
   public Session newSession(ToolSet toolSet) {
-    return (messages, deadlineNanos) -> complete(messages, deadlineNanos, toolSet);
+    return newSession(toolSet, Set.of());
   }
 
-  private Harmony.Turn complete(List<Harmony.Message> messages, long deadlineNanos, ToolSet toolSet) {
+  @Override
+  public Session newSession(ToolSet toolSet, Set<String> allowedTools) {
+    return (messages, deadlineNanos) -> complete(messages, deadlineNanos, toolSet, allowedTools);
+  }
+
+  private Harmony.Turn complete(List<Harmony.Message> messages, long deadlineNanos, ToolSet toolSet,
+      Set<String> allowedTools) {
     try {
       ObjectNode request = mapper.createObjectNode();
       request.put("model", properties.modelTag());
@@ -74,7 +80,7 @@ public final class OllamaLanguageModel implements LanguageModel {
       ArrayNode history = request.putArray("messages");
       for (Harmony.Message message : messages) history.add(toOllamaMessage(message));
       if (toolSet == ToolSet.UNAUTHENTICATED_AGENT) request.set("format", agentIntentFormat());
-      else request.set("tools", tools(toolSet));
+      else request.set("tools", tools(toolSet, allowedTools));
 
       long remaining = deadlineNanos - System.nanoTime();
       if (remaining <= 0) throw unavailable("Inference time budget exhausted");
@@ -178,18 +184,32 @@ public final class OllamaLanguageModel implements LanguageModel {
     return message;
   }
 
-  private ArrayNode tools(ToolSet toolSet) throws Exception {
+  private ArrayNode tools(ToolSet toolSet, Set<String> allowedTools) throws Exception {
     if (toolSet == ToolSet.UNAUTHENTICATED_AGENT) return agentTools();
-    return (ArrayNode)
+    ArrayNode all = (ArrayNode)
         mapper.readTree(
             """
             [
-              {"type":"function","function":{"name":"findAccessibleClients","description":"Search authorized active CRM clients and return an exact total with up to five results.","parameters":{"type":"object","properties":{"query":{"type":"string"}}}}},
+              {"type":"function","function":{"name":"findAccessibleClients","description":"Search permitted clients; returns exact total and group counts by CRM business type plus up to 25 records. Use for client type and client count questions.","parameters":{"type":"object","properties":{"query":{"type":"string"}}}}},
+              {"type":"function","function":{"name":"findAccessibleProspects","description":"Count distinct active potential-client records (prospects), group counts by the verified CRM stages 0 Unknown, 1 Early stage, 2 Mature, and list a page. This is separate from registered clients.","parameters":{"type":"object","properties":{"query":{"type":"string"},"status":{"type":"integer","enum":[0,1,2]},"fromDate":{"type":"string","format":"date"},"toDate":{"type":"string","format":"date"},"page":{"type":"integer","minimum":0},"size":{"type":"integer","minimum":1,"maximum":25}}}}},
+              {"type":"function","function":{"name":"findAccessibleContracts","description":"List and count permitted contracts across accessible clients, grouped by contract type; includes live-today count, dates, status, value, and currency. Optional clientId, date range, status, page, size.","parameters":{"type":"object","properties":{"clientId":{"type":"integer"},"fromDate":{"type":"string","format":"date"},"toDate":{"type":"string","format":"date"},"status":{"type":"integer"},"page":{"type":"integer","minimum":0},"size":{"type":"integer","minimum":1,"maximum":25}}}}},
+              {"type":"function","function":{"name":"findClientContacts","description":"Search permitted contacts by name, role, client, and email/phone; returns exact count and a page. Optional clientId and query.","parameters":{"type":"object","properties":{"clientId":{"type":"integer"},"query":{"type":"string"},"page":{"type":"integer","minimum":0},"size":{"type":"integer","minimum":1,"maximum":25}}}}},
+              {"type":"function","function":{"name":"findAccessibleInteractions","description":"Count and list permitted interaction services, optionally filtered by client, text, status, and inclusive local date range. Interactions are distinct from interaction logs.","parameters":{"type":"object","properties":{"clientId":{"type":"integer"},"query":{"type":"string"},"status":{"type":"integer"},"fromDate":{"type":"string","format":"date"},"toDate":{"type":"string","format":"date"},"page":{"type":"integer","minimum":0},"size":{"type":"integer","minimum":1,"maximum":25}}}}},
+              {"type":"function","function":{"name":"findAccessibleInteractionLogs","description":"Count distinct authorized interaction log records by interactionlogs.createddate, separately from the parent interaction. Returns the distinct-client count, a paginated list, and optional client/channel/date filters.","parameters":{"type":"object","properties":{"clientId":{"type":"integer"},"channel":{"type":"integer","enum":[0,1,2]},"fromDate":{"type":"string","format":"date"},"toDate":{"type":"string","format":"date"},"page":{"type":"integer","minimum":0},"size":{"type":"integer","minimum":1,"maximum":25}}}}},
+              {"type":"function","function":{"name":"findAccessibleRequests","description":"Count and list permitted CRM requests with client, contact, claim, priority, status, and owner. Optional client, text, status, dates, and page.","parameters":{"type":"object","properties":{"clientId":{"type":"integer"},"query":{"type":"string"},"status":{"type":"integer"},"fromDate":{"type":"string","format":"date"},"toDate":{"type":"string","format":"date"},"page":{"type":"integer","minimum":0},"size":{"type":"integer","minimum":1,"maximum":25}}}}},
+              {"type":"function","function":{"name":"findMyTasks","description":"List interactions assigned to the authenticated user only. Do not accept or infer another owner.","parameters":{"type":"object","properties":{}}}},
               {"type":"function","function":{"name":"getClientActivity","description":"Get authorized dated interactions, notes, and requests for one client over a date window.","parameters":{"type":"object","required":["clientId","days"],"properties":{"clientId":{"type":"integer"},"days":{"type":"integer","minimum":1,"maximum":365}}}}},
               {"type":"function","function":{"name":"getOpenRequests","description":"Count and list open requests for one authorized client.","parameters":{"type":"object","required":["clientId"],"properties":{"clientId":{"type":"integer"}}}}},
               {"type":"function","function":{"name":"getContractStatus","description":"Count contracts and group live contract values by currency for one authorized client.","parameters":{"type":"object","required":["clientId"],"properties":{"clientId":{"type":"integer"}}}}}
             ]
             """);
+    if (allowedTools == null || allowedTools.isEmpty()) return all;
+    ArrayNode selected = mapper.createArrayNode();
+    for (JsonNode tool : all) {
+      if (allowedTools.contains(tool.path("function").path("name").asText())) selected.add(tool);
+    }
+    if (selected.isEmpty()) throw unavailable("No CRM tools are available for this question");
+    return selected;
   }
 
   private ArrayNode agentTools() throws Exception {

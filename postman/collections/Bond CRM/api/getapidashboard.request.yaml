@@ -1,7 +1,22 @@
 $kind: http-request
-description: ""
-url: "{{baseUrl}}/api/dashboard"
+description: Authenticated, permission-scoped KPI overview. Metric counts and trend aggregates are computed over all matching rows; dashboard activity widgets intentionally return a small recent/top slice. Client and owner filter choices are bounded; search them through /api/dashboard/options.
+url: "{{baseUrl}}/api/dashboard?days=90&clientId=1&ownerId=1"
 method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: days
+    value: "90"
+    disabled: false
+    description: Activity window; 30, 90, or 365 days.
+  - key: clientId
+    value: "1"
+    disabled: true
+    description: Optional readable client filter.
+  - key: ownerId
+    value: "1"
+    disabled: true
+    description: Optional owner linked to readable CRM records.
 settings: {}
 examples: ./.resources/getapidashboard.resources/examples
 order: 3000

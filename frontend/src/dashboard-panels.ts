@@ -2,7 +2,8 @@ import {Component,Input,Output,EventEmitter,ChangeDetectionStrategy} from '@angu
 import {CommonModule} from '@angular/common';
 import {Icon} from './icon';
 import {Widget,Row,number,format} from './dashboard-model';
-@Component({selector:'crm-dashboard-panels',standalone:true,imports:[CommonModule,Icon],templateUrl:'./dashboard-panels.html',changeDetection:ChangeDetectionStrategy.OnPush})
+import {TranslatePipe} from './i18n';
+@Component({selector:'crm-dashboard-panels',standalone:true,imports:[CommonModule,Icon,TranslatePipe],templateUrl:'./dashboard-panels.html',changeDetection:ChangeDetectionStrategy.OnPush})
 export class DashboardPanels {
   @Input()widgets:Widget[]=[];@Output()openResource=new EventEmitter<Row>();chartModes:Record<string,string>={};
   get layout(){const wide=(w:Widget)=>w.type==='activity'||(w.type==='table'&&w.columns.length>3);return [...this.widgets].sort((a,b)=>Number(wide(a))-Number(wide(b)));}

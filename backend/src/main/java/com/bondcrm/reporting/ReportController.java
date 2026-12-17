@@ -27,6 +27,17 @@ public class ReportController {
     void admin(Authentication a){if(a.getAuthorities().stream().noneMatch(x->x.getAuthority().equals("ROLE_ADMIN")))throw new ResponseStatusException(FORBIDDEN,"Administrator required");}
     @GetMapping("/reports/catalog") public Object catalog(Authentication a){admin(a);return definitions.stream().map(d->Map.of("id",d.id,"title",d.title,"group",d.group,"description",d.description,"legacyAsset",d.legacyAsset,"chart",d.chart)).toList();}
     @GetMapping("/reports") public Object reports(Authentication a){admin(a);return definitions.stream().map(Definition::id).toList();}
+    @GetMapping("/reports/options") @Transactional(readOnly=true)
+    public Object options(@RequestParam String type,@RequestParam(defaultValue="")String q,@RequestParam(defaultValue="0")int page,@RequestParam(defaultValue="20")int size,Authentication auth){
+        admin(auth);if(page<0||page>100000||size<1||size>50)throw new ResponseStatusException(BAD_REQUEST,"Invalid option pagination");if(q.length()>200)throw new ResponseStatusException(BAD_REQUEST,"Search text is too long");
+        String table,where,select,order;
+        if(type.equals("clients")){table="clients";where="isactive=true and lower(clientname) like :search";select="id,clientname as label";order="clientname,id";}
+        else if(type.equals("owners")){table="users";where="isactive=true and lower(concat_ws(' ',name,surname)) like :search";select="id,concat_ws(' ',name,surname) as label";order="label,id";}
+        else throw new ResponseStatusException(BAD_REQUEST,"Unknown report filter");
+        String pattern="%"+q.toLowerCase(Locale.ROOT).replace("\\","\\\\").replace("%","\\%").replace("_","\\_")+"%";var params=new MapSqlParameterSource().addValue("search",pattern).addValue("limit",size).addValue("offset",(long)page*size);
+        long total=named.queryForObject("select count(*) from public."+table+" where "+where,params,Long.class);var items=named.queryForList("select "+select+" from public."+table+" where "+where+" order by "+order+" limit :limit offset :offset",params);
+        return Map.of("items",items,"total",total,"page",page,"size",size,"totalPages",(total+size-1)/size,"hasNext",(long)(page+1)*size<total,"hasPrevious",page>0);
+    }
     static final String CTE="""
       with clients as (select * from public.clients where isactive=true and (:clientId is null or id=:clientId) and (:userId is null or useridassistent=:userId)),
       contactclients as (select cc.* from public.contactclients cc join clients c on c.id=cc.clientid where cc.isactive=true),
@@ -45,7 +56,7 @@ public class ReportController {
       @RequestParam(defaultValue="0")int page,@RequestParam(defaultValue="25")int size,@RequestParam(defaultValue="")String q,
       @RequestParam(defaultValue="")String sort,@RequestParam(defaultValue="asc")String direction,Authentication auth){
         admin(auth);var def=definitions.stream().filter(d->d.id.equals(report)).findFirst().orElseThrow(()->new ResponseStatusException(NOT_FOUND,"Unknown report"));
-        if(page<0||size<1||size>100||(!direction.equals("asc")&&!direction.equals("desc")))throw new ResponseStatusException(BAD_REQUEST,"Invalid pagination or sort direction");
+        if(page<0||page>100000||size<1||size>100||(!direction.equals("asc")&&!direction.equals("desc")))throw new ResponseStatusException(BAD_REQUEST,"Invalid pagination or sort direction");if(q.length()>256)throw new ResponseStatusException(BAD_REQUEST,"Search text is too long");
         if(from==null)from=report.equals("finishing_contracts")?LocalDate.now():LocalDate.of(1900,1,1);
         if(to==null)to=report.equals("finishing_contracts")?LocalDate.now().plusDays(30):LocalDate.of(2100,12,31);
         if(to.isBefore(from))throw new ResponseStatusException(BAD_REQUEST,"End date must follow start date");

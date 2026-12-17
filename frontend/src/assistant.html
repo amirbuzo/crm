@@ -1,14 +1,14 @@
 <header class="assistant-header">
-  <div><h1>CRM assistant</h1><p>Ask about client activity, open requests, and contracts.</p></div>
+  <div><h1>{{'CRM assistant'|tr}}</h1><p>{{'Ask about clients, contracts, contacts, tasks, interactions and requests.'|tr}}</p></div>
   <button type="button" (click)="newConversation()" [disabled]="sending || (!conversationId && !question && !error && !clientId)">
-    <crm-icon name="plus" [size]="16"/> New conversation
+    <crm-icon name="plus" [size]="16"/> {{'New conversation'|tr}}
   </button>
 </header>
 <div class="assistant-layout">
   <section class="chat-card" aria-label="Conversation">
     <div class="chat-header">
       <span class="icon-tile"><crm-icon name="spark"/></span>
-      <h2>Conversation</h2>
+      <h2>{{'Conversation'|tr}}</h2>
       <span class="availability" role="status" [class.online]="availability==='ready'">
         {{availability==='ready' ? 'Ready' : availability==='checking' ? 'Checking service…' : 'Unavailable'}}
       </span>
@@ -40,7 +40,7 @@
         <div class="starter"><h3>Start with a question</h3>
           <div class="prompts">@for (prompt of prompts; track prompt.title) {
             <button type="button" [disabled]="sending" (click)="usePrompt(prompt.text)">
-              <crm-icon [name]="prompt.icon" [size]="17"/>{{prompt.title}}<crm-icon name="arrow" [size]="13"/>
+              <crm-icon [name]="prompt.icon" [size]="17"/>{{prompt.title|tr}}<crm-icon name="arrow" [size]="13"/>
             </button>
           }</div>
         </div>

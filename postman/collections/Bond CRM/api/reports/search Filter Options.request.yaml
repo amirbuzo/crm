@@ -1,0 +1,25 @@
+$kind: http-request
+description: Searches report client or owner filter options. Results are paginated and bounded to 50 items; administrator access is required, as for report endpoints.
+url: "{{baseUrl}}/api/reports/options?type=clients&q=string&page=0&size=20"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: type
+    value: clients
+    disabled: false
+    description: clients or owners
+  - key: q
+    value: string
+    disabled: false
+    description: Case-insensitive label search
+  - key: page
+    value: "0"
+    disabled: false
+    description: Zero-based page
+  - key: size
+    value: "20"
+    disabled: false
+    description: 1 to 50 items
+settings: {}
+order: 2001

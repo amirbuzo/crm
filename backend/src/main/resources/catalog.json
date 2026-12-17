@@ -1023,14 +1023,16 @@
         "type": "int",
         "required": true,
         "identity": false,
-        "managed": false
+        "managed": false,
+        "reference": "contactclients"
       },
       {
         "name": "companysign",
         "type": "int",
         "required": true,
         "identity": false,
-        "managed": false
+        "managed": false,
+        "reference": "users"
       },
       {
         "name": "usermodified",

@@ -11,6 +11,7 @@ import java.time.*;
 import java.sql.Timestamp;
 import java.util.*;
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
+import static org.springframework.http.HttpStatus.FORBIDDEN;
 
 @RestController @RequestMapping("/api")
 public class DashboardController {
@@ -54,11 +55,11 @@ public class DashboardController {
     public Object dashboard(@RequestParam(defaultValue="90")int days,@RequestParam(required=false)Integer clientId,@RequestParam(required=false)Integer ownerId,Authentication auth){
         if(!Set.of(30,90,365).contains(days))throw new ResponseStatusException(BAD_REQUEST,"Choose 30, 90 or 365 days");
         var options=new Scope(auth,days,null,null);
-        var clients=options.rows("select id,clientname as label from clients order by clientname");
+        var clients=options.rows("select id,clientname as label from clients order by clientname limit 20");
         boolean hasOwners=options.can("clients")||options.can("interactionservices")||options.can("requests")||options.can("events")||options.can("potentialclients")||options.can("users");
-        var owners=hasOwners?jdbc.queryForList("select id,name||' '||surname as label from users where isactive=true order by name,surname"):List.<Map<String,Object>>of();
-        if(clientId!=null&&clients.stream().noneMatch(c->((Number)c.get("id")).intValue()==clientId))throw new ResponseStatusException(BAD_REQUEST,"Client filter is unavailable");
-        if(ownerId!=null&&owners.stream().noneMatch(c->((Number)c.get("id")).intValue()==ownerId))throw new ResponseStatusException(BAD_REQUEST,"Owner filter is unavailable");
+        var owners=hasOwners?optionRows(options,"owners","",0,20).get("items"):List.<Map<String,Object>>of();
+        if(clientId!=null){options.params.addValue("validateClient",clientId);if(options.count("select count(*) from clients where id=:validateClient")==0)throw new ResponseStatusException(BAD_REQUEST,"Client filter is unavailable");}
+        if(ownerId!=null&&!hasOwner(options,ownerId))throw new ResponseStatusException(BAD_REQUEST,"Owner filter is unavailable");
         var scope=new Scope(auth,days,clientId,ownerId);var cards=new ArrayList<Map<String,Object>>();var widgets=new ArrayList<Map<String,Object>>();var actions=new ArrayList<Map<String,Object>>();
         boolean admin=catalog.policy.admin(auth);
         String workspace=admin?"administration":scope.can("requests")||scope.can("clients")?"service":scope.can("potentialclients")?"marketing":"general";
@@ -112,4 +113,18 @@ public class DashboardController {
         var user=jdbc.queryForMap("select name,surname,username from public.users where id=?",Integer.valueOf(auth.getName()));
         return Map.of("workspace",workspace,"user",Map.of("name",user.get("name")+" "+user.get("surname"),"username",user.get("username")),"days",days,"generatedAt",LocalDateTime.now().toString(),"kpis",cards,"widgets",widgets,"actions",actions,"filters",Map.of("clients",clients,"owners",owners));
     }
+
+    private static final String OWNER_OPTIONS="select distinct u.id,concat_ws(' ',u.name,u.surname) as label from public.users u where u.isactive=true and u.id in (select useridassistent from clients where useridassistent is not null union select usermodified from contracts where usermodified is not null union select usercreated from contracts where usercreated is not null union select usermodified from interactionservices where usermodified is not null union select userid from assigns where userid is not null union select userid from requests where userid is not null union select userassign from potentialcontacts where userassign is not null union select usercreated from potentialclients where usercreated is not null union select usercreated from events where usercreated is not null union select usermodified from events where usermodified is not null union select userid from interactionlogs where userid is not null)";
+    private boolean hasOwner(Scope scope,int ownerId){scope.params.addValue("ownerCheck",ownerId);return scope.count("select count(*) from ("+OWNER_OPTIONS+" and u.id=:ownerCheck) candidates")>0;}
+    private Map<String,Object> optionRows(Scope scope,String type,String q,int page,int size){
+        if(page<0||page>100000||size<1||size>50)throw new ResponseStatusException(BAD_REQUEST,"Invalid option pagination");if(q.length()>200)throw new ResponseStatusException(BAD_REQUEST,"Search text is too long");
+        String search="%"+q.toLowerCase(Locale.ROOT).replace("\\","\\\\").replace("%","\\%").replace("_","\\_")+"%";scope.params.addValue("optionSearch",search).addValue("optionLimit",size).addValue("optionOffset",(long)page*size);
+        String source;
+        if(type.equals("clients")){if(!scope.can("clients"))throw new ResponseStatusException(FORBIDDEN,"Client filter is unavailable");source="select id,clientname as label from clients where lower(clientname) like :optionSearch";}
+        else if(type.equals("owners")){boolean allowed=scope.can("clients")||scope.can("interactionservices")||scope.can("requests")||scope.can("events")||scope.can("potentialclients")||scope.can("users");if(!allowed)throw new ResponseStatusException(FORBIDDEN,"Owner filter is unavailable");source=OWNER_OPTIONS+" and lower(concat_ws(' ',u.name,u.surname)) like :optionSearch";}
+        else throw new ResponseStatusException(BAD_REQUEST,"Unknown dashboard filter");
+        long total=scope.count("select count(*) from ("+source+") options");var items=scope.rows("select * from ("+source+") options order by label,id limit :optionLimit offset :optionOffset");return Map.of("items",items,"total",total,"page",page,"size",size,"totalPages",(total+size-1)/size,"hasNext",(long)(page+1)*size<total,"hasPrevious",page>0);
+    }
+    @GetMapping("/dashboard/options") @Transactional(readOnly=true)
+    public Object options(@RequestParam String type,@RequestParam(defaultValue="")String q,@RequestParam(defaultValue="0")int page,@RequestParam(defaultValue="20")int size,Authentication auth){return optionRows(new Scope(auth,90,null,null),type,q,page,size);}
 }

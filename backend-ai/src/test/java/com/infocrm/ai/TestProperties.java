@@ -8,7 +8,7 @@ final class TestProperties {
         "crm",
         "tenant_id",
         false,
-        "qwen3:4b",
+        "qwen3.5:9b",
         "http://localhost:11434",
         2048,
         384,

@@ -4,6 +4,7 @@ import {DatePipe} from '@angular/common';
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {FormsModule} from '@angular/forms';
 import {Icon} from './icon';
+import {LocaleService, TranslatePipe} from './i18n';
 
 interface RecordRef {resource: string; id: number; date: string | null}
 interface ClientOption {id: number; clientname: string}
@@ -15,6 +16,7 @@ interface Evidence {
     from?: string;
     through?: string;
     total?: number;
+    totalLogs?: number;
     liveCount?: number;
     openCount?: number;
   };
@@ -24,15 +26,16 @@ interface Source {label: string; date: string | null; target?: {resource: string
 interface Exchange {question: string; answer: string; sources: Source[]; facts: string[]}
 
 const labels: Record<string,string> = {
-  clients:'Client', requests:'Request', contracts:'Contract', interactionservices:'Interaction', interactionlogs:'Interaction note'
+  clients:'Client', potentialclients:'Prospect', contactclients:'Contact', requests:'Request', contracts:'Contract', interactionservices:'Interaction', interactionlogs:'Interaction log'
 };
 
 @Component({
-  selector: 'crm-assistant', standalone: true, imports: [DatePipe, FormsModule, Icon],
+  selector: 'crm-assistant', standalone: true, imports: [DatePipe, FormsModule, Icon, TranslatePipe],
   templateUrl: './assistant.html', styleUrl: './assistant.css'
 })
 export class AssistantPage {
   private http = inject(HttpClient);
+  private locale = inject(LocaleService);
   private destroy = inject(DestroyRef);
   @Output() openRecord = new EventEmitter<{resource: string; id: number}>();
   @Output() expired = new EventEmitter<void>();
@@ -47,9 +50,14 @@ export class AssistantPage {
   error = '';
   needsRestart = false;
   readonly prompts = [
-    {icon:'activity', title:'Client activity', text:'What happened with this client in the last 30 days?'},
-    {icon:'message', title:'Open requests', text:'Which requests are still open for this client?'},
-    {icon:'file', title:'Contract status', text:'Which contracts are live for this client?'}
+    {icon:'users', title:'Clients and types', text:'How many clients do we have by business type? List the clients.'},
+    {icon:'user', title:'Prospects', text:'How many potential clients do we have by stage? List them.'},
+    {icon:'file', title:'Contracts', text:'How many contracts do we have by contract type? List the contracts.'},
+    {icon:'user', title:'Contacts', text:'Show the contacts for our accessible clients.'},
+    {icon:'task', title:'My tasks', text:'What tasks are assigned to me?'},
+    {icon:'activity', title:'Interactions', text:'How many interactions do we have? Show the recent ones.'},
+    {icon:'note', title:'Interaction logs', text:'How many interaction logs were recorded this month?'},
+    {icon:'message', title:'Requests', text:'How many requests do we have? Show the recent requests.'}
   ];
 
   ngOnInit() {
@@ -80,7 +88,7 @@ export class AssistantPage {
   }
 
   usePrompt(text: string) {
-    this.question = text;
+    this.question = this.locale.translate(text);
     this.editor?.nativeElement.focus();
   }
 
@@ -142,6 +150,13 @@ export class AssistantPage {
         case 'getContractStatus': return [result.liveCount + ' live contracts of ' + result.total];
         case 'getOpenRequests': return [result.openCount + ' open requests'];
         case 'findAccessibleClients': return [result.total + ' matching clients'];
+        case 'findAccessibleProspects': return [result.total + ' potential clients'];
+        case 'findAccessibleContracts': return [result.total + ' contracts · ' + result.liveCount + ' active today'];
+        case 'findClientContacts': return [result.total + ' matching contacts'];
+        case 'findAccessibleInteractions': return [result.total + ' matching interactions'];
+        case 'findAccessibleInteractionLogs': return [result.totalLogs + ' matching interaction logs'];
+        case 'findAccessibleRequests': return [result.total + ' matching requests'];
+        case 'findMyTasks': return [result.total + ' tasks assigned to you'];
         default: return [];
       }
     });

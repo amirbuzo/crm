@@ -1,0 +1,135 @@
+import { Injectable, Pipe, PipeTransform, inject } from '@angular/core';
+
+type Language = 'en' | 'sq';
+
+const sq: Record<string, string> = {
+  'SHA': 'Sha', 'SHPK': 'Shpk', 'Individual (PF)': 'Person Fizik',
+  'How many clients do we have by business type? List the clients.': 'Sa klientë kemi sipas llojit të biznesit? Listo klientët.',
+  'How many potential clients do we have by stage? List them.': 'Sa klientë potencialë kemi sipas fazës? Listoji.',
+  'How many contracts do we have by contract type? List the contracts.': 'Sa kontrata kemi sipas llojit të kontratës? Listo kontratat.',
+  'Show the contacts for our accessible clients.': 'Shfaq kontaktet për klientët tanë të aksesueshëm.',
+  'What tasks are assigned to me?': 'Cilat detyra më janë caktuar?',
+  'How many interactions do we have? Show the recent ones.': 'Sa ndërveprime kemi? Shfaq ato të fundit.',
+  'How many interaction logs were recorded this month?': 'Sa regjistra ndërveprimesh u regjistruan këtë muaj?',
+  'How many requests do we have? Show the recent requests.': 'Sa kërkesa kemi? Shfaq kërkesat e fundit.',
+  'Ask about clients, contracts, contacts, tasks, interactions and requests.': 'Pyetni për klientët, kontratat, kontaktet, detyrat, ndërveprimet dhe kërkesat.',
+  'Clients and types': 'Klientët dhe llojet', 'Prospects': 'Klientët potencialë', 'Contacts': 'Kontaktet',
+  'Interactions': 'Ndërveprimet', 'Interaction logs': 'Regjistrat e ndërveprimit',
+  'Workspace': 'Hapësira e punës', 'Overview': 'Përmbledhje', 'Reports': 'Raporte', 'Calendar': 'Kalendari',
+  'My tasks': 'Detyrat e mia', 'Profile': 'Profili', 'Sign out': 'Dilni', 'New record': 'Regjistrim i ri',
+  'Search': 'Kërko', 'Active records': 'Regjistrime aktive', 'Edit': 'Ndrysho', 'View': 'Shiko',
+  'Deactivate': 'Çaktivizo', 'Actions': 'Veprime', 'Previous': 'Para', 'Next': 'Tjetra',
+  'Cancel': 'Anulo', 'Save record': 'Ruaj regjistrimin', 'Save': 'Ruaj', 'Your workspace': 'Hapësira juaj e punës',
+  'Clients': 'Klientët', 'Contracts': 'Kontratat', 'Services': 'Shërbimet', 'Service': 'Shërbimi',
+  'Marketing': 'Marketingu', 'Administration': 'Administrimi', 'Identity': 'Identiteti', 'Reporting': 'Raportimi',
+  'Custom fields': 'Fusha të personalizuara', 'No records found.': 'Nuk u gjetën regjistrime.',
+  'Client name': 'Emri i klientit', 'Legal status': 'Statusi ligjor', 'Business type': 'Lloji i biznesit',
+  'Mobile phone': 'Telefoni celular', 'Account assistant': 'Përgjegjësi i llogarisë', 'Client': 'Klienti',
+  'Client contact': 'Kontakti i klientit', 'Start date': 'Data e fillimit', 'Finish date': 'Data e përfundimit',
+  'Active': 'Aktiv', 'Inactive': 'Joaktiv', 'Tax ID (NIPT)': 'Numri tatimor (NIPT)',
+  'Employees': 'Punonjës', 'Other information': 'Informacione të tjera', 'Contract value': 'Vlera e kontratës',
+  'Exchange rate': 'Kursi i këmbimit', 'Aim': 'Qëllimi', 'Category': 'Kategoria', 'Claim': 'Kërkesa',
+  'Assigned user': 'Përdoruesi i caktuar', 'Description': 'Përshkrimi', 'Date format': 'Formati i datës',
+  'User': 'Përdoruesi', 'Right': 'E drejta', 'Follow-up date': 'Data e rikontaktimit',
+  'Choose…': 'Zgjidhni…', 'Loading…': 'Duke ngarkuar…', 'Page': 'Faqja', 'records': 'regjistrime',
+  'Record saved': 'Regjistrimi u ruajt', 'Record deactivated': 'Regjistrimi u çaktivizua',
+  'Close navigation': 'Mbyll navigimin', 'Skip to content': 'Kalo te përmbajtja', 'CRM assistant': 'Asistenti CRM',
+  'Your team': 'Ekipi juaj', 'Staff directory': 'Lista e stafit', 'Manage users': 'Menaxho përdoruesit',
+  'Administrator': 'Administratori', 'Marketing team': 'Ekipi i marketingut', 'Service team': 'Ekipi i shërbimit',
+  'Profile & preferences': 'Profili dhe preferencat', 'My calendar': 'Kalendari im', 'Sign in': 'Hyr',
+  'Signing in…': 'Duke hyrë…', 'Welcome back': 'Mirë se u kthyet',
+  'Sign in to pick up where your client relationships left off.': 'Hyni për të vazhduar punën me klientët tuaj.',
+  'Username': 'Përdoruesi', 'Password': 'Fjalëkalimi', 'Enter your username': 'Shkruani emrin e përdoruesit',
+  'Enter your password': 'Shkruani fjalëkalimin', 'Secure access to your CRM workspace': 'Hyrje e sigurt në hapësirën tuaj CRM',
+  'Every connection': 'Çdo lidhje', 'moves business': 'e çon biznesin', 'forward.': 'përpara.',
+  'Client relationships, contracts and conversations — together in one clear view.': 'Marrëdhëniet me klientët, kontratat dhe bisedat — në një pamje të qartë.',
+  'Active relationship': 'Marrëdhënie aktive', 'Account team': 'Ekipi i llogarisë', 'Connected service': 'Shërbim i lidhur',
+  'Recent activity': 'Aktivitetet e fundit', 'Follow-up recorded': 'Rikontaktimi u regjistrua',
+  'Relationships in motion': 'Marrëdhënie aktive', 'One connected workspace': 'Një hapësirë pune e përbashkët',
+  'CLIENTS': 'KLIENTË', 'CONTRACTS': 'KONTRATA', 'CONVERSATIONS': 'BISEDA',
+  'All clients': 'Të gjithë klientët', 'All owners': 'Të gjithë përgjegjësit', 'Reset': 'Pastro',
+  'Last 30 days': '30 ditët e fundit', 'Last 90 days': '90 ditët e fundit', 'Last 12 months': '12 muajt e fundit',
+  'Apply filters': 'Zbato filtrat', 'Customize overview': 'Personalizo përmbledhjen', 'Restore defaults': 'Rikthe parazgjedhjet',
+  'Done': 'Përfundoi', 'Key performance indicators': 'Treguesit kryesorë', 'Business insight panels': 'Panelet e analizës',
+  'Open requests': 'Kërkesa të hapura', 'Open services': 'Shërbime të hapura', 'Active clients': 'Klientë aktivë',
+  'Live contracts': 'Kontrata aktive', 'Overdue follow-ups': 'Rikontaktime të vonuara', 'Recent requests': 'Kërkesat e fundit',
+  'No matching records.': 'Nuk ka regjistrime që përputhen.', 'No matching interactions': 'Nuk ka ndërveprime që përputhen',
+  'Interactions & work logs': 'Ndërveprimet dhe regjistrat e punës', 'New interaction': 'Ndërveprim i ri',
+  'Matching interactions': 'Ndërveprime që përputhen', 'In progress': 'Në proces', 'Finished': 'Përfunduar',
+  'Needs attention': 'Kërkon vëmendje', 'All statuses': 'Të gjitha statuset', 'Today': 'Sot',
+  'All time': 'Gjithë periudha', 'Loading your CRM data…': 'Duke ngarkuar të dhënat e CRM…',
+  'Try again': 'Provo përsëri', 'Could not load data': 'Ngarkimi i të dhënave dështoi',
+  'Potential clients': 'Klientë potencialë', 'Active contracts': 'Kontrata aktive', 'Client activity': 'Aktiviteti i klientit',
+  'Interaction date': 'Data e ndërveprimit', 'Interaction category': 'Kategoria e ndërveprimit',
+  'Interaction service type': 'Lloji i shërbimit të ndërveprimit', 'Priority': 'Prioriteti', 'Request': 'Kërkesa',
+  'Request date': 'Data e kërkesës', 'Status': 'Statusi', 'State': 'Shteti', 'Currency': 'Monedha',
+  'Role': 'Roli', 'City': 'Qyteti', 'Contract type': 'Lloji i kontratës',
+  'Event category': 'Kategoria e aktivitetit', 'Potential contact category': 'Kategoria e kontaktit potencial',
+  'Aims': 'Qëllimet', 'Business Types': 'Llojet e biznesit', 'Bussiness Types': 'Llojet e biznesit',
+  'Cities': 'Qytetet', 'Claims': 'Kërkesat', 'Contact Clients': 'Kontaktet e klientëve', 'Contract Types': 'Llojet e kontratës',
+  'Event Categories': 'Kategoritë e aktiviteteve', 'Events': 'Aktivitetet', 'Interaction Categories': 'Kategoritë e ndërveprimit',
+  'Interaction Service Types': 'Llojet e shërbimit të ndërveprimit', 'Interaction Services': 'Shërbimet e ndërveprimit',
+  'Interaction Logs': 'Regjistrat e ndërveprimit', 'Potential Clients': 'Klientë potencialë',
+  'Potential Contact Categories': 'Kategoritë e kontakteve potenciale', 'Potential Contacts': 'Kontaktet potenciale',
+  'Priorities': 'Prioritetet', 'Requests': 'Kërkesat', 'Roles': 'Rolet', 'States': 'Shtetet', 'Users': 'Përdoruesit',
+  'User Rights': 'Të drejtat e përdoruesit', 'User Entity Permission': 'Lejet e entitetit të përdoruesit',
+  'User Permission': 'Lejet e përdoruesit', 'Dynamic fields': 'Fushat dinamike', 'Audit log': 'Regjistri i auditimit',
+  'Company': 'Kompania', 'Assigns': 'Caktimet', 'LOGS': 'Regjistrat', 'Potential client': 'Klient potencial',
+  'Contact': 'Kontakti', 'Type': 'Lloji', 'Place': 'Kanali', 'Phone': 'Telefoni', 'Fax': 'Faksi', 'Email': 'Email',
+  'Website': 'Faqja e internetit', 'Address': 'Adresa', 'Surname': 'Mbiemri', 'Gender': 'Gjinia', 'Birthday': 'Ditëlindja',
+  'Department': 'Departamenti', 'Position': 'Pozicioni', 'Created date': 'Data e krijimit', 'Modified date': 'Data e ndryshimit',
+  'Date started': 'Data e fillimit', 'Date finished': 'Data e përfundimit', 'Contract date': 'Data e kontratës',
+  'Contact date': 'Data e kontaktit', 'Recontact date': 'Data e rikontaktimit', 'New password (optional)': 'Fjalëkalim i ri (opsional)',
+  'Additional attributes (JSON)': 'Atribute shtesë (JSON)', 'Search records': 'Kërko regjistrime', 'Close': 'Mbyll',
+  'Language': 'Gjuha', 'Preferred currency': 'Monedha e preferuar', 'Theme': 'Tema', 'Save preferences': 'Ruaj preferencat',
+  'Change password': 'Ndrysho fjalëkalimin', 'Current password': 'Fjalëkalimi aktual', 'New password': 'Fjalëkalimi i ri',
+  'Confirm new password': 'Konfirmo fjalëkalimin e ri', 'Change password and sign out': 'Ndrysho fjalëkalimin dhe dilni',
+  'Preferences saved': 'Preferencat u ruajtën', 'Could not load your schedule': 'Kalendari nuk mund të ngarkohej',
+  'Could not load profile': 'Profili nuk mund të ngarkohej', 'Could not save profile': 'Profili nuk mund të ruhej',
+  'The new passwords do not match': 'Fjalëkalimet e reja nuk përputhen', 'Password changed; sign in again': 'Fjalëkalimi u ndryshua; hyni përsëri',
+  'English': 'Anglisht', 'Shqip': 'Shqip', 'Light': 'E çelët', 'Dark': 'E errët',
+  'Day / month / year': 'Ditë / muaj / vit', 'Month / day / year': 'Muaj / ditë / vit',
+  'Add staff member': 'Shto anëtar stafi', 'Find your colleagues and see where they focus.': 'Gjeni kolegët dhe fushat ku punojnë.',
+  'Active team member': 'Anëtar aktiv i ekipit', 'Manage account': 'Menaxho llogarinë', 'No matching staff members.': 'Nuk ka anëtarë stafi që përputhen.',
+  'Ask a question': 'Bëni një pyetje', 'Send': 'Dërgo', 'New conversation': 'Bisedë e re',
+  'No matching record.': 'Nuk u gjet regjistrim që përputhet.', 'Something went wrong.': 'Ndodhi një gabim.',
+  'Plan your work': 'Planifikoni punën', 'Customer meetings, service work and marketing follow-ups.': 'Takime me klientët, shërbime dhe rikontaktime marketingu.',
+  'Task': 'Detyra', 'Start': 'Fillimi', 'Finish': 'Përfundimi', 'Open interaction': 'Hap ndërveprimin',
+  'You have no active assignments.': 'Nuk keni detyra aktive.',
+  'The people behind the relationships': 'Njerëzit pas marrëdhënieve',
+  'Manage your details, language and password.': 'Menaxhoni të dhënat, gjuhën dhe fjalëkalimin tuaj.',
+  'Your relationships, priorities and next steps in one place.': 'Marrëdhëniet, prioritetet dhe hapat e radhës në një vend.',
+  'Activity window': 'Periudha e aktivitetit', 'Your permitted records only': 'Vetëm regjistrimet që ju lejohen',
+  'Act on open requests and customer commitments.': 'Veproni për kërkesat e hapura dhe angazhimet ndaj klientëve.',
+  'Ask about client activity, open requests, and contracts.': 'Pyetni për aktivitetin e klientëve, kërkesat e hapura dhe kontratat.',
+  'Conversation': 'Biseda',
+  'Priority type': 'Lloji i prioritetit', 'Client distribution': 'Shpërndarja e klientëve',
+  'SERVICE OPERATIONS': 'OPERACIONET E SHËRBIMIT', 'A connected workspace for customer conversations, service delivery and the work behind it.': 'Një hapësirë e përbashkët për bisedat me klientët, ofrimin e shërbimeve dhe punën përkatëse.',
+  'Reporting workspace': 'Hapësira e raportimit', 'Explore client relationships, contracts, service activity and team performance.': 'Shikoni marrëdhëniet me klientët, kontratat, aktivitetin e shërbimit dhe performancën e ekipit.',
+  'All matching records': 'Të gjitha regjistrimet që përputhen', 'Total': 'Gjithsej',
+  'Started': 'Filluar', 'Pending': 'Në pritje', 'Wait': 'Në pritje', 'SUSPENDED': 'Pezulluar',
+  'Online': 'Online', 'Into Office': 'Në zyrë', 'Vizite Jashte Zyre': 'Vizitë jashtë zyrës',
+  'Maturuar': 'Kualifikuar', 'Fillestar': 'Fillestar', 'I panjohur': 'I panjohur', 'Aktive': 'Aktive',
+  'E Skaduar': 'Skaduar', 'E Anulluar': 'Anuluar', 'Nen Proces': 'Në proces', 'E Kompletuar': 'Kompletuar',
+  'Pefunduar': 'Përfunduar', 'Rishikim': 'Në shqyrtim', 'Me Telefon': 'Me telefon', 'Me Email': 'Me email',
+  'Me Celular': 'Me celular', 'Vizite Ne Zyre': 'Vizitë në zyrë', 'I ri': 'I ri', 'I sigurte': 'I sigurt', 'I pasigurte': 'I pasigurt'
+};
+
+@Injectable({ providedIn: 'root' })
+export class LocaleService {
+  language: Language = 'en';
+  set(language: string) {
+    this.language = language === 'sq' ? 'sq' : 'en';
+    document.documentElement.lang = this.language;
+  }
+  translate(key: string | null | undefined): string {
+    if (!key) return '';
+    return this.language === 'sq' ? (sq[key] || key) : key;
+  }
+}
+
+@Pipe({ name: 'tr', standalone: true, pure: false })
+export class TranslatePipe implements PipeTransform {
+  private locale = inject(LocaleService);
+  transform(value: string | null | undefined): string { return this.locale.translate(value); }
+}

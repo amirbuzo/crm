@@ -1,6 +1,7 @@
 package com.infocrm.ai;
 
 import java.util.List;
+import java.util.Set;
 
 public interface LanguageModel extends AutoCloseable {
   enum ToolSet { AUTHENTICATED_CRM, UNAUTHENTICATED_AGENT }
@@ -11,6 +12,10 @@ public interface LanguageModel extends AutoCloseable {
 
   default Session newSession(ToolSet toolSet) {
     return newSession();
+  }
+
+  default Session newSession(ToolSet toolSet, Set<String> allowedTools) {
+    return newSession(toolSet);
   }
 
   interface Session extends AutoCloseable {

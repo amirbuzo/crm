@@ -10,6 +10,11 @@
     "domain": "clients"
   },
   {
+    "name": "potentialclients",
+    "roles": ["ADMIN", "SUPERUSER", "MARKETING"],
+    "domain": "marketing"
+  },
+  {
     "name": "contactclients",
     "roles": [
       "ADMIN",
@@ -60,6 +65,11 @@
       "MANAGER",
       "CRM_SERVICE"
     ],
+    "domain": "service"
+  },
+  {
+    "name": "assigns",
+    "roles": ["ADMIN", "SUPERUSER", "EMPLOYEE", "MANAGER", "CRM_SERVICE"],
     "domain": "service"
   }
 ]
