@@ -21,7 +21,7 @@ public class InteractionWorkspaceController {
         final MapSqlParameterSource params=new MapSqlParameterSource();final String cte;
         Scope(Authentication auth){
             List<String> clauses=new ArrayList<>();
-            for(String table:List.of("interactionservices","interactionlogs","clients","contactclients","assigns")){
+            for(String table:List.of("interactionservices","interactionlogs","clients","contactclients","contracts","assigns")){
                 var resource=catalog.resources.stream().filter(r->r.name().equals(table)).findFirst().orElseThrow();boolean allowed=catalog.allowed(resource,auth);
                 String where=allowed?"isactive=true":"false";var ids=catalog.policy.recordIds(auth,table,"read");
                 if(ids!=null){if(ids.isEmpty())where+=" and false";else{where+=" and id in (:ids_"+table+")";params.addValue("ids_"+table,ids);}}
@@ -68,9 +68,19 @@ public class InteractionWorkspaceController {
     public Object detail(@PathVariable int id,Authentication auth){
         var interaction=require(id,auth);var scope=new Scope(auth);scope.params.addValue("id",id);var context=scope.rows(SELECT+" where i.id=:id").get(0);
         var logResource=catalog.resources.stream().filter(r->r.name().equals("interactionlogs")).findFirst().orElseThrow();var writeIds=catalog.policy.recordIds(auth,"interactionservices","write");
+        var contractResource=catalog.resources.stream().filter(r->r.name().equals("contracts")).findFirst().orElseThrow();boolean canReadContracts=catalog.allowed(contractResource,auth);
         boolean canWrite=catalog.policy.allowed(auth,"interactionservices","service","write")&&(writeIds==null||writeIds.contains(id));
         boolean canLog=catalog.allowed(logResource,auth)&&catalog.policy.allowed(auth,"interactionlogs","service","write");
-        return Map.of("interaction",interaction,"context",context,"assignees",scope.rows("select x.id,u.name||' '||u.surname as name from assigns x join public.users u on u.id=x.userid and u.isactive=true where x.interactionid=:id order by u.name"),"canWrite",canWrite,"canLog",canLog,"canReadLogs",catalog.allowed(logResource,auth));
+        Integer clientId=context.get("client_id") instanceof Number n?n.intValue():null;
+        Map<String,Object> clientInfo=Map.of();List<Map<String,Object>> contracts=List.of();List<Map<String,Object>> recentServices=List.of();
+        if(clientId!=null){
+            scope.params.addValue("client_id",clientId).addValue("contact_id",interaction.clientcontactid);
+            var clientRows=scope.rows("select c.id,c.clientname,case c.legalstatus when '0' then 'SHA' when '1' then 'SHPK' when '2' then 'PF' else nullif(c.legalstatus,'') end as legal_status,bt.bussinesstype as business_type,p.priorityname as priority,c.phone,c.mobilephone,c.administrator,c.nipt,c.clientsincedate,c.fax,c.address,c.email,c.website,city.description as city,c.numberofemployee,case c.status when 3 then 'Matured' when 4 then 'Beginner' when null then null else 'Unmapped legacy status ('||c.status||')' end as client_status,coalesce(u.name||' '||u.surname,u.username) as assistant,cc.name as contact_name,cc.surname as contact_surname,cc.mobilephone as contact_mobile,cc.email as contact_email,cc.officenumber as contact_phone from clients c left join contactclients cc on cc.id=:contact_id and cc.clientid=c.id left join public.bussinesstypes bt on bt.id=c.bussinesstype left join public.priorities p on p.id=c.priority left join public.cities city on city.id=c.city left join public.users u on u.id=c.useridassistent where c.id=:client_id");
+            if(!clientRows.isEmpty())clientInfo=clientRows.get(0);
+            contracts=scope.rows("select ct.id,ct.datestarted,ct.datefinished,ct.contractdate,ct.status,ct.contractvalue,ct.exchangerate,ct.information,ctyp.description as contract_type,cu.code as currency from contracts ct left join public.contracttypes ctyp on ctyp.id=ct.type left join public.currency cu on cu.id=ct.currency where ct.clientid=:client_id order by ct.datefinished desc,ct.id desc limit 6");
+            recentServices=scope.rows(SELECT+" where c.id=:client_id order by i.datestarted desc,i.id desc limit 3");
+        }
+        return Map.of("interaction",interaction,"context",context,"clientInfo",clientInfo,"contracts",contracts,"recentServices",recentServices,"assignees",scope.rows("select x.id,u.name||' '||u.surname as name from assigns x join public.users u on u.id=x.userid and u.isactive=true where x.interactionid=:id order by u.name"),"canReadContracts",canReadContracts,"canWrite",canWrite,"canLog",canLog,"canReadLogs",catalog.allowed(logResource,auth));
     }
     @GetMapping("/{id}/logs") @Transactional(readOnly=true)
     public Object logs(@PathVariable int id,@RequestParam(defaultValue="0")int page,@RequestParam(defaultValue="20")int size,Authentication auth){
